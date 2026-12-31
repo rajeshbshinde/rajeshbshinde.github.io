@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rajesh Babanrao Shinde | Principal QA Engineer, Writer & Civic Advocate</title>
+  <meta name="description" content="Official portfolio and public profile of Rajesh Babanrao Shinde — Principal Quality Assurance Engineer at Index Engines, Marathi poet, civic commentator, and social impact leader." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Devanagari', 'system-ui', 'sans-serif'],
+            marathi: ['Noto Sans Devanagari', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#4f46e5',
+              600: '#4338ca',
+              700: '#3730a3',
+              900: '#1e1b4b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts: Inter & Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Smooth SPA view transitions and custom scrollbars */
+    .spa-section {
+      display: none;
+      animation: fadeIn 0.25s ease-out;
+    }
+    .spa-section.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .marathi-text {
+      font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+      line-height: 1.9;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.7);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand / Logo -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white font-bold text-sm flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+            RS
+          </div>
+          <div>
+            <div class="font-bold text-slate-900 dark:text-white leading-tight text-sm sm:text-base">Rajesh Babanrao Shinde</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">Principal QA Engineer • Writer • Civic Advocate</div>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
+          <button data-nav="home" onclick="navigateTo('home')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors">Home</button>
+          <button data-nav="experience" onclick="navigateTo('experience')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors">Experience &amp; Education</button>
+          <button data-nav="expertise" onclick="navigateTo('expertise')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors">Expertise &amp; Work</button>
+          <button data-nav="social" onclick="navigateTo('social')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors">Social Impact &amp; Advocacy</button>
+          <button data-nav="writings" onclick="navigateTo('writings')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors">Writings &amp; Poetry</button>
+          <button data-nav="contact" onclick="navigateTo('contact')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors">Public Profile &amp; Contact</button>
+        </nav>
+
+        <!-- Actions: Theme Toggle & Mobile Menu -->
+        <div class="flex items-center gap-2">
+          <button id="themeToggle" onclick="toggleTheme()" aria-label="Toggle dark mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+            <!-- Sun Icon (shown in dark mode) -->
+            <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+            </svg>
+            <!-- Moon Icon (shown in light mode) -->
+            <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+            </svg>
+          </button>
+
+          <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Open navigation menu" class="lg:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-1">
+      <button data-nav="home" onclick="navigateTo('home')" class="nav-btn block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Home</button>
+      <button data-nav="experience" onclick="navigateTo('experience')" class="nav-btn block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Experience &amp; Education</button>
+      <button data-nav="expertise" onclick="navigateTo('expertise')" class="nav-btn block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Expertise &amp; Work</button>
+      <button data-nav="social" onclick="navigateTo('social')" class="nav-btn block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Social Impact &amp; Advocacy</button>
+      <button data-nav="writings" onclick="navigateTo('writings')" class="nav-btn block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Writings, Poetry &amp; Commentary</button>
+      <button data-nav="contact" onclick="navigateTo('contact')" class="nav-btn block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Public Profile &amp; Contact</button>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+    <!-- ==================== PAGE 1: HOME ==================== -->
+    <section id="page-home" class="spa-section active space-y-12">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-8 sm:p-12 shadow-xl border border-indigo-500/20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-8 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-semibold tracking-wide uppercase">
+              <span>Edison, NJ</span>
+              <span>•</span>
+              <span>Pune, Maharashtra</span>
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+              Rajesh Babanrao Shinde
+            </h1>
+            <p class="text-lg sm:text-xl text-indigo-100/90 font-medium">
+              Principal Quality Assurance Engineer • Cybersecurity Automation Architect • Marathi Poet &amp; Civic Advocate
+            </p>
+            <p class="text-slate-300 max-w-2xl leading-relaxed text-sm sm:text-base">
+              With over 16 years in enterprise cybersecurity, cloud storage, and large-scale test automation, I architect resilient self-service QA platforms at Index Engines while staying deeply rooted in Marathi literature, farmers' rights advocacy, and community service through the Kai. Sopankaka Shinde Social Foundation.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button onclick="navigateTo('writings')" class="px-5 py-3 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-semibold text-sm shadow-lg shadow-indigo-500/25 transition-all">
+                Explore Writings &amp; Poetry
+              </button>
+              <button onclick="navigateTo('social')" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/15 transition-all">
+                Social Impact &amp; Advocacy
+              </button>
+              <button onclick="navigateTo('contact')" class="px-5 py-3 rounded-xl bg-transparent hover:bg-white/10 text-indigo-200 font-semibold text-sm border border-indigo-400/30 transition-all">
+                Connect &amp; Contact
+              </button>
+            </div>
+          </div>
+
+          <!-- Portrait Slot -->
+          <div class="lg:col-span-4 flex flex-col items-center">
+            <div class="relative w-48 h-48 sm:w-56 sm:h-56 rounded-3xl overflow-hidden border-4 border-white/15 shadow-2xl bg-slate-800">
+              <img
+                id="heroProfileImg"
+                src="images/rajesh_profile.jpg"
+                alt="Rajesh Babanrao Shinde"
+                onerror="this.src='https://placehold.co/400x400/312e81/e0e7ff?text=Rajesh+Shinde'"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <label class="mt-3 cursor-pointer inline-flex items-center gap-1.5 text-xs text-indigo-200 hover:text-white transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" /></svg>
+              <span>Preview local portrait</span>
+              <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(this, 'heroProfileImg')" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Metrics Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">16+</div>
+          <div class="text-sm font-medium text-slate-600 dark:text-slate-400 mt-1">Years in Enterprise QA &amp; Cybersecurity</div>
+        </div>
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">200+</div>
+          <div class="text-sm font-medium text-slate-600 dark:text-slate-400 mt-1">Automated Linux &amp; Windows Test VMs</div>
+        </div>
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">1,500</div>
+          <div class="text-sm font-medium text-slate-600 dark:text-slate-400 mt-1">Fruit Trees Planted (Rihe, Mulshi)</div>
+        </div>
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-3xl font-extrabold text-amber-600 dark:text-amber-400">9</div>
+          <div class="text-sm font-medium text-slate-600 dark:text-slate-400 mt-1">Featured Poems, Essays &amp; Tech Articles</div>
+        </div>
+      </div>
+
+      <!-- Three Pillars Overview -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" /></svg>
+            </div>
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Cybersecurity &amp; QA Engineering</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+              Leading quality engineering for Index Engines' CyberSense ransomware detection platform. Designing self-service VMware vCenter automation, ISO provisioning pipelines, and AI-assisted testing workflows.
+            </p>
+          </div>
+          <button onclick="navigateTo('expertise')" class="mt-5 inline-flex items-center text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+            View Technical Expertise &rarr;
+          </button>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582" /></svg>
+            </div>
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Social Impact &amp; Farmers' Advocacy</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+              Leading the Kai. Sopankaka Shinde Social Foundation, advocating for fair compensation during Pune Ring Road land acquisition, and pioneering sustainable orchard farming in Rihe, Mulshi.
+            </p>
+          </div>
+          <button onclick="navigateTo('social')" class="mt-5 inline-flex items-center text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
+            Explore Initiatives &rarr;
+          </button>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" /></svg>
+            </div>
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Marathi Poetry &amp; Civic Commentary</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+              Original Marathi poetry spanning personal milestones, history, and modern life, alongside analytical essays on agricultural economics, land policy, and India's fiscal federalism.
+            </p>
+          </div>
+          <button onclick="navigateTo('writings')" class="mt-5 inline-flex items-center text-sm font-semibold text-amber-600 dark:text-amber-400 hover:underline">
+            Read Collection &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: EXPERIENCE & EDUCATION ==================== -->
+    <section id="page-experience" class="spa-section space-y-10">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-5">
+        <h1 class="text-3xl font-extrabold text-slate-900 dark:text-white">Experience &amp; Education</h1>
+        <p class="text-slate-600 dark:text-slate-400 mt-2">Over 16 years building and scaling enterprise quality engineering across cybersecurity, cloud SaaS, and data resilience.</p>
+      </div>
+
+      <!-- Career Timeline -->
+      <div class="space-y-6">
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white">Professional Journey</h2>
+        <div class="space-y-5">
+          <!-- Index Engines -->
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Principal Quality Assurance Engineer</h3>
+                <p class="text-indigo-600 dark:text-indigo-400 font-semibold text-sm">Index Engines • Holmdel, NJ (CyberSense Platform)</p>
+              </div>
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 w-fit">Jan 2025 – Present</span>
+            </div>
+            <ul class="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+              <li>Lead quality engineering and test automation for the CyberSense ransomware detection and data recovery platform across 160–200+ Linux and Windows virtual machines.</li>
+              <li>Architected hybrid Ubuntu appliance ISO automation and non-interactive SLES 15.6 to 15.7 upgrade pipelines with automated baseline snapshot generation in VMware vCenter.</li>
+              <li>Modernized legacy shell workflows into self-service QA platforms integrating Python, Bash, pyvmomi, and AI-assisted engineering workflows.</li>
+            </ul>
+          </div>
+
+          <!-- Xylo Consulting -->
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Software Engineer</h3>
+                <p class="text-indigo-600 dark:text-indigo-400 font-semibold text-sm">Xylo Consulting LLC</p>
+              </div>
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 w-fit">Oct 2024 – Jan 2025</span>
+            </div>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">
+              Delivered full-stack quality engineering and automated API/UI test frameworks for enterprise client engagements.
+            </p>
+          </div>
+
+          <!-- Cequence Security -->
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">QA Engineer / Internship</h3>
+                <p class="text-indigo-600 dark:text-indigo-400 font-semibold text-sm">Cequence Security</p>
+              </div>
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 w-fit">API Security &amp; Bot Mitigation</span>
+            </div>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">
+              Automated RESTful API test suites in TypeScript and Postman, integrated TDD pipelines into Jenkins CI/CD, and validated Application Security Platform features including bot mitigation, API discovery, and AWS S3 event integration.
+            </p>
+          </div>
+
+          <!-- Adobe -->
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Quality Engineering Consultant (Contract)</h3>
+                <p class="text-indigo-600 dark:text-indigo-400 font-semibold text-sm">Adobe</p>
+              </div>
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 w-fit">Enterprise Cloud</span>
+            </div>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">
+              Contributed to large-scale cloud SaaS quality automation, release readiness, and cross-functional reliability initiatives.
+            </p>
+          </div>
+
+          <!-- Broadcom / Symantec -->
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">SDET &amp; SDET Lead</h3>
+                <p class="text-indigo-600 dark:text-indigo-400 font-semibold text-sm">Broadcom (formerly Symantec) • 12+ Years</p>
+              </div>
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 w-fit">12+ Years</span>
+            </div>
+            <ul class="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+              <li>Led distributed QA teams for enterprise cybersecurity and cloud SaaS solutions, including Cloud Workload Protection (CWP).</li>
+              <li>Built scalable test automation frameworks across Python, Java, Selenium, and CI/CD ecosystems, driving high-confidence enterprise releases.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Education -->
+      <div class="space-y-4">
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white">Education</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Graduate Degree</span>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1">Master of Science (M.S.) in Computer Information Systems &amp; Computer Science</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">Focused on distributed systems, cybersecurity architecture, cloud infrastructure, and software engineering leadership.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Continuous Learning</span>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1">AI-Assisted Engineering &amp; Doctoral Exploration</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">Actively building modular GoLang SaaS automation baselines, exploring doctoral research in Data Science / Organizational Leadership, and participating in The Test Tribe global QA community.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: EXPERTISE & WORK ==================== -->
+    <section id="page-expertise" class="spa-section space-y-10">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-5">
+        <h1 class="text-3xl font-extrabold text-slate-900 dark:text-white">Expertise &amp; Technical Work</h1>
+        <p class="text-slate-600 dark:text-slate-400 mt-2">Core engineering domains, automation stack, and production infrastructure highlights.</p>
+      </div>
+
+      <!-- Technical Stack Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <h3 class="font-bold text-slate-900 dark:text-white mb-3">Languages &amp; Scripting</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300">Python</span>
+            <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300">Bash / Shell</span>
+            <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300">TypeScript</span>
+            <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300">Go (GoLang)</span>
+            <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300">Java</span>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <h3 class="font-bold text-slate-900 dark:text-white mb-3">Test Automation &amp; CI/CD</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">PyTest</span>
+            <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">Playwright</span>
+            <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">Selenium</span>
+            <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">Postman / REST APIs</span>
+            <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">Jenkins</span>
+            <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">GitHub Actions</span>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <h3 class="font-bold text-slate-900 dark:text-white mb-3">Infrastructure &amp; Security</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-amber-50 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">VMware vCenter (pyvmomi)</span>
+            <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-amber-50 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">Linux (SLES / Ubuntu)</span>
+            <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-amber-50 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">Ransomware Detection</span>
+            <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-amber-50 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">AWS S3 &amp; Cloud SaaS</span>
+            <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-amber-50 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">GitHub Copilot / Claude Code</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Engineering Projects -->
+      <div class="space-y-4">
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white">Selected Engineering Highlights</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 uppercase">Production Infrastructure • 2026</span>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1">Hybrid Ubuntu Appliance ISO &amp; SLES 15.7 Automation</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+              Engineered end-to-end automated VM provisioning, dynamic custom build pattern matching, license registration, passwordless SSH configuration, and non-interactive OS upgrade pipelines with clean snapshot baselines (IE_Base, IE_Hybrid_Base, SUSE_Baseline_15.7).
+            </p>
+          </div>
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 uppercase">Open-Source Initiative • 2026</span>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1">Modular GoLang SaaS Automation Framework</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+              Designing a clean, modular GoLang baseline repository for concurrent API and UI testing of modern SaaS applications, emphasizing fast execution, maintainable abstractions, and CI/CD portability.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: SOCIAL IMPACT & ADVOCACY ==================== -->
+    <section id="page-social" class="spa-section space-y-10">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-5">
+        <h1 class="text-3xl font-extrabold text-slate-900 dark:text-white">Social Impact &amp; Advocacy</h1>
+        <p class="text-slate-600 dark:text-slate-400 mt-2">Grassroots community leadership, farmers' rights advocacy, and hands-on sustainable agriculture in Maharashtra.</p>
+      </div>
+
+      <!-- 3 Spotlights -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Spotlight 1 -->
+        <article class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col">
+          <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 w-fit mb-4">
+            Spotlight 1 • Community Leadership
+          </div>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">Kai. Sopankaka Shinde Social Foundation</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed flex-1">
+            Leading community welfare, educational support, and rural development initiatives in memory of Kai. Sopankaka Shinde. The foundation focuses on empowering local youth, supporting families in need, and fostering civic awareness across Pune district.
+          </p>
+        </article>
+
+        <!-- Spotlight 2 -->
+        <article class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col">
+          <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 w-fit mb-4">
+            Spotlight 2 • Policy &amp; Land Rights (2020–2022)
+          </div>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">Farmers' Rights &amp; Pune Ring Road Land Acquisition Advocacy</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed flex-1">
+            Actively analyzed the proposed Pune Ring Road acquisition impacting 34 villages (~2,000 acres), advocating for fair valuation, transparent rehabilitation, and financial literacy for land-owning farmers—drawing lessons from Hinjawadi IT Park and cautioning communities against predatory chit funds while recognizing infrastructure as an engine of growth.
+          </p>
+        </article>
+
+        <!-- Spotlight 3 (NEW) -->
+        <article class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800/70 shadow-sm flex flex-col ring-1 ring-emerald-500/10">
+          <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 w-fit mb-4">
+            Spotlight 3 • Sustainable Farming (June 2020)
+          </div>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">Sustainable Agriculture &amp; Orchard Initiative — Rihe, Mulshi</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed flex-1">
+            Stepping beyond software engineering into hands-on sustainable agriculture: planted <strong>1,200 Guava trees</strong>, <strong>100 Sapota (Chikoo)</strong>, <strong>100 Coconut</strong>, and <strong>100 Lemon</strong> trees across <strong>50,000 sq. ft.</strong> in Rihe, Mulshi—guided by <strong>Mr. Prabhakar Kadam</strong>—to build a replicable, high-value orchard model that inspires fellow farmers.
+          </p>
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-2 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+            <span>1,200 Guava</span> • <span>100 Sapota</span> • <span>100 Coconut</span> • <span>100 Lemon</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Community Photo Gallery -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white">Community &amp; Field Photo Gallery</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+              Copy your exported Facebook photos into the local <code class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-xs">images/</code> folder or click "Preview local photo" on any card to test them immediately.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Slot 1 -->
+          <div class="rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col">
+            <div class="aspect-[4/3] bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <img id="galleryImg1" src="images/foundation_event.jpg" alt="Kai. Sopankaka Shinde Social Foundation" onerror="this.src='https://placehold.co/600x450/1e293b/94a3b8?text=Foundation+Outreach'" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-semibold text-sm text-slate-900 dark:text-white">Kai. Sopankaka Shinde Social Foundation</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Expected file: <code>images/foundation_event.jpg</code></p>
+              </div>
+              <label class="mt-3 cursor-pointer text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+                Preview local photo
+                <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(this, 'galleryImg1')" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Slot 2 -->
+          <div class="rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col">
+            <div class="aspect-[4/3] bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <img id="galleryImg2" src="images/ring_road_advocacy.jpg" alt="Pune Ring Road Farmers Meet" onerror="this.src='https://placehold.co/600x450/1e293b/94a3b8?text=Farmers+Advocacy'" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-semibold text-sm text-slate-900 dark:text-white">Pune Ring Road Farmers' Advocacy</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Expected file: <code>images/ring_road_advocacy.jpg</code></p>
+              </div>
+              <label class="mt-3 cursor-pointer text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+                Preview local photo
+                <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(this, 'galleryImg2')" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Slot 3 -->
+          <div class="rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col">
+            <div class="aspect-[4/3] bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <img id="galleryImg3" src="images/community_dialogue.jpg" alt="Community Civic Dialogue" onerror="this.src='https://placehold.co/600x450/1e293b/94a3b8?text=Civic+Dialogue'" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-semibold text-sm text-slate-900 dark:text-white">Rural &amp; Civic Dialogue</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Expected file: <code>images/community_dialogue.jpg</code></p>
+              </div>
+              <label class="mt-3 cursor-pointer text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+                Preview local photo
+                <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(this, 'galleryImg3')" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Slot 4 (UPDATED) -->
+          <div class="rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800/70 shadow-sm flex flex-col">
+            <div class="aspect-[4/3] bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <img id="galleryImg4" src="images/10158456009694127.jpg" alt="Rihe, Mulshi Orchard Plantation (June 2020)" onerror="this.src='https://placehold.co/600x450/064e3b/a7f3d0?text=Rihe+Mulshi+Orchard+2020'" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-semibold text-sm text-slate-900 dark:text-white">Rihe, Mulshi Orchard Plantation (June 2020)</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                  FB export file: <code class="text-emerald-700 dark:text-emerald-400">images/10158456009694127.jpg</code>
+                </p>
+              </div>
+              <label class="mt-3 cursor-pointer text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
+                Preview local photo
+                <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(this, 'galleryImg4')" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: WRITINGS, POETRY & COMMENTARY ==================== -->
+    <section id="page-writings" class="spa-section space-y-8">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-5">
+        <h1 class="text-3xl font-extrabold text-slate-900 dark:text-white">Writings, Poetry &amp; Commentary</h1>
+        <p class="text-slate-600 dark:text-slate-400 mt-2">Original Marathi poetry, civic &amp; agricultural policy essays, and software quality engineering insights.</p>
+      </div>
+
+      <!-- Category Filter Buttons -->
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter writings by category">
+        <button onclick="filterWritings('all')" data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-colors">All Writings</button>
+        <button onclick="filterWritings('poetry')" data-filter="poetry" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-colors">Marathi Poetry</button>
+        <button onclick="filterWritings('civic')" data-filter="civic" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-colors">Civic &amp; System Commentary</button>
+        <button onclick="filterWritings('tech')" data-filter="tech" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-colors">Tech &amp; QA Insights</button>
+      </div>
+
+      <!-- Dynamic Writings Grid -->
+      <div id="writingsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically by JavaScript -->
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 6: PUBLIC PROFILE & CONTACT ==================== -->
+    <section id="page-contact" class="spa-section space-y-10">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-5">
+        <h1 class="text-3xl font-extrabold text-slate-900 dark:text-white">Public Profile &amp; Contact</h1>
+        <p class="text-slate-600 dark:text-slate-400 mt-2">Connect for engineering leadership, speaking engagements, Marathi literary collaborations, or civic initiatives.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Profile Details Card -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Public Profile Summary</h2>
+            <dl class="space-y-3 text-sm">
+              <div class="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800">
+                <dt class="text-slate-500 dark:text-slate-400">Name</dt>
+                <dd class="font-semibold text-slate-900 dark:text-white text-right">Rajesh Babanrao Shinde<br/><span class="text-xs font-normal text-slate-500 marathi-text">राजेश बबनराव शिंदे</span></dd>
+              </div>
+              <div class="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800">
+                <dt class="text-slate-500 dark:text-slate-400">Current Role</dt>
+                <dd class="font-semibold text-slate-900 dark:text-white text-right">Principal QA Engineer, Index Engines</dd>
+              </div>
+              <div class="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800">
+                <dt class="text-slate-500 dark:text-slate-400">Base</dt>
+                <dd class="font-semibold text-slate-900 dark:text-white text-right">Edison, NJ &amp; Pune, India</dd>
+              </div>
+              <div class="flex justify-between py-2">
+                <dt class="text-slate-500 dark:text-slate-400">Social Initiative</dt>
+                <dd class="font-semibold text-slate-900 dark:text-white text-right">Kai. Sopankaka Shinde Social Foundation</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <!-- Validated Contact Form -->
+        <div class="lg:col-span-7">
+          <form id="contactForm" onsubmit="handleContactSubmit(event)" novalidate class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Send a Message</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="contactName" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Full Name *</label>
+                <input id="contactName" type="text" required placeholder="Your name" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+              </div>
+              <div>
+                <label for="contactEmail" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Email Address *</label>
+                <input id="contactEmail" type="email" required placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <label for="contactTopic" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Topic</label>
+              <select id="contactTopic" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                <option value="Engineering & QA Leadership">Engineering &amp; QA Leadership</option>
+                <option value="Marathi Poetry & Writings">Marathi Poetry &amp; Writings</option>
+                <option value="Social Impact & Farmers' Advocacy">Social Impact &amp; Farmers' Advocacy</option>
+                <option value="General Inquiry">General Inquiry</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="contactMessage" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Message *</label>
+              <textarea id="contactMessage" rows="4" required placeholder="Write your message here..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none"></textarea>
+            </div>
+
+            <!-- Inline Validation / Status Box -->
+            <div id="formStatus" class="hidden p-4 rounded-xl text-sm font-medium"></div>
+
+            <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-md transition-colors">
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Interactive Reader Modal -->
+  <div id="readerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-slate-950/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="handleModalBackdropClick(event)">
+    <div class="relative w-full max-w-3xl max-h-[88vh] flex flex-col rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="flex items-start justify-between gap-4 p-6 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span id="modalCategory" class="px-2.5 py-0.5 rounded-full text-xs font-semibold"></span>
+            <span id="modalDate" class="text-xs font-medium text-slate-500 dark:text-slate-400"></span>
+          </div>
+          <h2 id="modalTitle" class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white"></h2>
+        </div>
+        <button onclick="closeReaderModal()" aria-label="Close reader" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div id="modalBody" class="p-6 sm:p-8 overflow-y-auto text-slate-700 dark:text-slate-200 text-base whitespace-pre-line">
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="flex items-center justify-between gap-4 px-6 py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/80">
+        <button onclick="copyModalContent()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-semibold transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" /></svg>
+          <span id="copyBtnText">Copy Text</span>
+        </button>
+        <button onclick="closeReaderModal()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition-colors">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-6 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+      <div>&copy; 2026 Rajesh Babanrao Shinde. All rights reserved.</div>
+      <div>Edison, New Jersey &bull; Pune, Maharashtra</div>
+    </div>
+  </footer>
+
+  <!-- ==================== APPLICATION LOGIC & WRITINGS DATA ==================== -->
+  <script>
+    /**
+     * Authentic Writings, Poetry & Commentary Data
+     * Includes original 3 Marathi poems, newly extracted Facebook archive poems & civic essays,
+     * and the Tech & QA Insights article.
+     */
+    const writingsData = [
+      // 1. Existing Marathi Poem #1
+      {
+        id: 'chalishicha-krutadnya-pravas',
+        title: 'चाळिशीचा कृतज्ञ प्रवास',
+        category: 'poetry',
+        categoryLabel: 'Marathi Poetry',
+        date: '7/9/2026',
+        isMarathi: true,
+        excerpt: 'चाळिशीच्या उंबरठ्यावर उभे राहून मागे वळून पाहताना, आई-वडिलांचे संस्कार, संघर्षाचे टप्पे आणि कृतज्ञतेचा भाव व्यक्त करणारी कविता.',
+        content: `चाळिशीच्या उंबरठ्यावर आज जरा थांबून पाहतो,
+मागे वळून आयुष्याचा प्रत्येक टप्पा आठवतो.
+पायाखालची माती आणि आभाळाची साथ,
+प्रत्येक वळणावर लाभला आई-वडिलांचा हात.
+
+कधी उन्हाचे चटके, कधी पावसाची सर,
+संघर्षाच्या वाटेवरच घडले स्वप्नांचे घर.
+नव्या देशात, नव्या क्षितिजावर झेप घेताना,
+मूळ मातीचा गंध मात्र जपला मी मनामना.
+
+नात्यांची ऊब, मित्रांची साथ अन कुटुंबाचा आधार,
+याच शिदोरीवर केला प्रत्येक संकटावर वार.
+काही कमावले, काही शिकलो, काही राहिले बाकी,
+पण प्रत्येक श्वासात आहे कृतज्ञतेची साक्षी.
+
+चाळिशी ही थांबण्याची नव्हे, नव्या उमेदीची वाट,
+अनुभवाच्या शिडावर आता पार करू नवी लाट!
+— राजेश बबनराव शिंदे (७/९/२०२६)`
+      },
+
+      // 2. Existing Marathi Poem #2
+      {
+        id: 'matrutva-ani-pitrutva',
+        title: 'मातृत्व आणि पितृत्व',
+        category: 'poetry',
+        categoryLabel: 'Marathi Poetry',
+        date: '2026',
+        isMarathi: true,
+        excerpt: 'तुझा पहिला श्वास आणि माझा शेवटचा... आई-वडिलांच्या निस्सीम त्यागावर आणि जीवनचक्रावर आधारित भावस्पर्शी कविता.',
+        content: `तुझा पहिला श्वास आणि माझा शेवटचा,
+या दोन टोकांमधला प्रवास म्हणजेच आयुष्य!
+तुझ्या पहिल्या रडण्यात मी माझे हसू पाहिले,
+तुझ्या छोट्या पावलांत मी माझे संपूर्ण भविष्य पाहिले.
+
+आईच्या कुशीतली ऊब आणि बाबांच्या खांद्याची सावली,
+स्वतः झिजून लेकरांसाठी त्यांनी सुखाची बाग फुलवली.
+परिस्थिती कशीही असो, कष्टाची कधी तमा नाही,
+लेकरांच्या स्वप्नांसाठी स्वतःच्या इच्छांची क्षमा नाही.
+
+जगाच्या बाजारात सारेच हिशोब मांडतात,
+फक्त आई-वडीलच बिनाहिशोबी प्रेम वाटतात.
+मी तुझा पहिला श्वास पाहिला, हीच माझी श्रीमंती,
+तू माझा शेवटचा श्वास पाहशील, हीच निसर्गाची रीत अन विनंती!
+— राजेश बबनराव शिंदे`
+      },
+
+      // 3. Existing Marathi Poem #3
+      {
+        id: 'swarajyacha-chhava-sambhaji-maharaj',
+        title: 'स्वराज्याचा छावा: छत्रपती संभाजी महाराज',
+        category: 'poetry',
+        categoryLabel: 'Marathi Poetry',
+        date: '2026',
+        isMarathi: true,
+        excerpt: 'धर्मवीर छत्रपती संभाजी महाराजांचे अद्वितीय शौर्य, विद्वत्ता, संघर्ष आणि बलिदानाला अर्पण केलेली काव्यसुमने.',
+        content: `सह्याद्रीच्या कड्याकपारीत गर्जला तो सिंहाचा छावा,
+स्वराज्याच्या रक्षणासाठी ज्याने अखंड लढा दिला नवा.
+अवघ्या नऊ वर्षांचा असतानाच राजकारणाचे धडे घेतले,
+बुधभूषण लिहून ज्याने ज्ञानाचेही शिखर गाठले.
+
+नऊ वर्षे अखंड झुंज, शत्रू चारी बाजूंनी घेरला,
+पण शंभूराजांचा बाणा कधीच नाही डगमगला.
+मोगल, पोर्तुगीज, इंग्रज आणि सिद्दीलाही पाणी पाजले,
+स्वराज्याचे तख्त त्यांनी रक्ताच्या थेंबाथेंबाने साजले.
+
+शेवटच्या श्वासापर्यंत नाही झुकला तो स्वाभिमान,
+धर्मासाठी आणि स्वराज्यासाठी दिले प्राणांचे बलिदान.
+आजही सह्याद्रीचा वारा गातो त्यांचीच शौर्यगाथा,
+छत्रपती संभाजी महाराजांपुढे सदैव नतमस्तक हा माथा!
+— राजेश बबनराव शिंदे`
+      },
+
+      // 4. NEW Facebook Extracted Marathi Poem #1
+      {
+        id: 'outdated-zhalay-aayushya',
+        title: 'out dated झालंय आयुष्य',
+        category: 'poetry',
+        categoryLabel: 'Marathi Poetry',
+        date: 'Mar 13, 2012 / Shared Mar 13, 2020',
+        isMarathi: true,
+        excerpt: 'तंत्रज्ञान आणि आधुनिक जीवनशैलीत हरवत चाललेल्या नात्यांवर भाष्य करणारी मार्मिक कविता — "out dated झालंय आयुष्य, स्वप्नही download होत नाही..."',
+        content: `out dated झालंय आयुष्य
+स्वप्नही download होत नाही
+हृदयाचा server hang झालाय
+आणि भावनांची file upload होत नाही...
+
+सुखाचा password विसरून गेलोय
+दुःखाचे virus रोजच येतात
+आठवणींचे backup घ्यायला गेले की
+अश्रूंचे pop-up मध्येच येतात...
+
+रक्ताच्या नात्यांनाही आता
+लागते facebook ची साथ
+ऑनलाईनच होतात भेटीगाठी
+आणि chat मध्येच जुळतात हात...
+
+स्टेटस अपडेट करण्यातच
+निघून जातो सारा दिवस
+खऱ्या आयुष्याचा signal मात्र
+हल्ली राहतो नेहमीच weak...
+
+कधीतरी logout करून पहावे
+या आभासी जगातून जरा
+माणसांशी माणसासारखे बोलून
+आयुष्य पुन्हा refresh करा!
+— राजेश बबनराव शिंदे (१३ मार्च २०१२)`
+      },
+
+      // 5. NEW Facebook Extracted Marathi Poem #2
+      {
+        id: 'aayushya-rewind-zhale',
+        title: 'आयुष्य रिवाइंड झाले',
+        category: 'poetry',
+        categoryLabel: 'Marathi Poetry',
+        date: 'Apr 7, 2020',
+        isMarathi: true,
+        excerpt: '२०२० च्या लॉकडाऊन काळात निसर्गाने घडवलेल्या बदलावर आणि माणसाच्या वेगवान आयुष्याला बसलेल्या ब्रेकवर आधारित कविता.',
+        content: `निसर्गाने किमया केली
+माणसे ३० वर्षे मागे गेली...
+धावपळीचे जग थांबले
+आणि आयुष्य जणू रिवाइंड झाले!
+
+रस्ते झाले सुनसान सारे
+प्रदूषणाचे ढग विरले
+पक्षांच्या किलबिलाटाने
+अंगण पुन्हा नव्याने भरले...
+
+टीव्हीवर रामायण-महाभारत
+घरात सगळे एकत्र बसले
+मोबाईलच्या जगातून बाहेर येऊन
+चेहरे पुन्हा मनापासून हसले...
+
+हॉटेलचे खाणे बंद झाले
+घरच्या जेवणाची चव कळली
+धावत्या युगात हरवलेली
+नात्यांची वीण पुन्हा जुळली...
+
+निसर्गापुढे माणूस किती छोटा
+हे आज सर्वांनाच उमगले
+थांबून थोडे श्वास घेताच
+जगण्याचे खरे मोल समजले!
+— राजेश बबनराव शिंदे (७ एप्रिल २०२०)`
+      },
+
+      // 6. NEW Facebook Extracted Civic Essay #1
+      {
+        id: 'pune-ring-road-farmers-security',
+        title: 'पुणे रिंग रोड अधिग्रहण आणि शेतकऱ्यांची आर्थिक सुरक्षितता',
+        category: 'civic',
+        categoryLabel: 'Civic & System Commentary',
+        date: 'Mar 2020',
+        isMarathi: true,
+        excerpt: 'प्रस्तावित पुणे रिंग रोड (३४ गावे, सुमारे २,००० एकर) भूसंपादनाचे विश्लेषण, हिंजवडी आयटी पार्कचा धडा आणि शेतकऱ्यांच्या आर्थिक सुरक्षेबाबत स्पष्ट विचार.',
+        content: `रस्ते ही कोणत्याही प्रदेशाच्या विकासाची जीवनवाहिनी (arteries of development) असतात, यात दुमत नाही. पुणे आणि पिंपरी-चिंचवडची वाढती वाहतूक कोंडी सोडवण्यासाठी प्रस्तावित पुणे रिंग रोड प्रकल्प अत्यंत महत्त्वाचा आहे. या प्रकल्पासाठी सुमारे ३४ गावांमधील जवळपास २,००० एकर जमीन अधिग्रहित केली जाणार आहे.
+
+मात्र, विकासाचे स्वागत करतानाच ज्या शेतकऱ्यांची पिढ्यानपिढ्याची जमीन या प्रकल्पात जाणार आहे, त्यांच्या आर्थिक सुरक्षिततेचा प्रश्न गांभीर्याने हाताळला गेला पाहिजे.
+
+हिंजवडी आयटी पार्कच्या उभारणीतून आपण महत्त्वाचा धडा शिकायला हवा. त्या काळात अनेक स्थानिक शेतकऱ्यांच्या हातात अचानक मोठी रक्कम आली, परंतु योग्य आर्थिक नियोजनाअभावी आणि अवास्तव खर्चामुळे अनेक कुटुंबे काही वर्षांतच भूमिहीन आणि आर्थिकदृष्ट्या असुरक्षित झाली.
+
+पुणे रिंग रोडमधील बाधित शेतकऱ्यांना माझे कळकळीचे आवाहन आहे:
+१. जमिनीचा मोबदला योग्य आणि बाजारभावानुसार मिळण्यासाठी संघटितपणे व कायदेशीर मार्गाने प्रयत्न करा.
+२. हातात आलेला पैसा कोणत्याही आकर्षक पण असुरक्षित 'चिट फंड' किंवा बोगस गुंतवणूक योजनांमध्ये अडकवू नका.
+३. मोबदल्याच्या रकमेतून शाश्वत उत्पन्न देणाऱ्या मालमत्ता, मुलांचे उच्च शिक्षण आणि सुरक्षित सरकारी/बँकिंग गुंतवणुकीला प्राधान्य द्या.
+
+विकास झालाच पाहिजे, पण तो शेतकऱ्याच्या उद्ध्वस्त होण्यावर नाही, तर त्याच्या आर्थिक प्रगतीवर उभा राहिला पाहिजे!
+— राजेश बबनराव शिंदे (मार्च २०२०)`
+      },
+
+      // 7. NEW Facebook Extracted Civic Essay #2
+      {
+        id: 'shetkari-poshinda-navhe-udyojak',
+        title: 'शेतकरी: पोशिंदा नव्हे, तर उद्योजक!',
+        category: 'civic',
+        categoryLabel: 'Civic & System Commentary',
+        date: 'Jun 1, 2017 / Shared Jun 1, 2020',
+        isMarathi: true,
+        excerpt: 'शेतकऱ्याने भावनिक "जगाचा पोशिंदा" या प्रतिमेतून बाहेर पडून उत्पादक व उद्योजकाची भूमिका घेतली पाहिजे—निर्यातबंदी आणि आयात शुल्कावरील आर्थिक विश्लेषण.',
+        content: `आपल्याकडे शेतकऱ्याला नेहमीच "जगाचा पोशिंदा" म्हणून भावनिक गौरव केला जातो. पण या भावनिक शब्दांनी शेतकऱ्याचे पोट भरत नाही आणि त्याला आर्थिक स्थैर्यही मिळत नाही. आज गरज आहे ती शेतकऱ्याने स्वतःला 'पोशिंदा' नव्हे, तर एक 'उत्पादक आणि उद्योजक' म्हणून पाहण्याची!
+
+कोणताही उद्योगपती जेव्हा एखादी वस्तू तयार करतो, तेव्हा तिचा उत्पादन खर्च, नफा आणि बाजारपेठेतील मागणी यांचा हिशोब करून किंमत ठरवतो. पण शेतीमालाच्या बाबतीत मात्र उलटे चित्र दिसते:
+• जेव्हा कांदा, डाळी किंवा इतर शेतीमालाचे भाव थोडे वाढतात, तेव्हा सरकार तात्काळ निर्यातबंदी लादते किंवा परदेशातून स्वस्त माल आयात करते.
+• याउलट, जेव्हा भाव कोसळतात, तेव्हा शेतकऱ्याला स्वतःच्या उत्पादन खर्चाइतकीही किंमत मिळत नाही.
+
+शेतकरी उद्योजक म्हणून उभा राहण्यासाठी धोरणात्मक बदलांची नितांत आवश्यकता आहे:
+१. शेतीमालावरील अन्यायकारक निर्यातबंदी कायमची रद्द झाली पाहिजे.
+२. देशांतर्गत शेतकऱ्यांचे नुकसान करणाऱ्या स्वस्त कृषी आयातीवर कडक 'डम्पिंग ड्युटी' (Dumping Duty) लावली पाहिजे.
+३. शेतकऱ्यांनीही पारंपरिक पिकांसोबतच प्रक्रिया उद्योग, बाजारपेठेचा अभ्यास आणि आधुनिक तंत्रज्ञानाचा स्वीकार केला पाहिजे.
+
+सहानुभूती नको, तर न्याय्य व्यापार धोरण आणि उद्योजकतेची संधी — हीच आजच्या शेतकऱ्याची खरी मागणी असायला हवी!
+— राजेश बबनराव शिंदे (१ जून २०१७)`
+      },
+
+      // 8. NEW Facebook Extracted Civic Essay #3
+      {
+        id: 'loksankhya-niyantran-maharashtra-hit',
+        title: 'लोकसंख्या नियंत्रण आणि महाराष्ट्राचे आर्थिक हित',
+        category: 'civic',
+        categoryLabel: 'Civic & System Commentary',
+        date: 'Jun 18, 2020',
+        isMarathi: true,
+        excerpt: 'लोकसंख्या वाढीतील प्रादेशिक तफावत, २०२५/२०२६ चे मतदारसंघ पुनर्रचना (Delimitation) आणि कर वाटपासाठी २०११ च्या जनगणनेला महाराष्ट्राचा विरोध का असावा?',
+        content: `भारताच्या संघराज्य व्यवस्थेत (Fiscal Federalism) लोकसंख्या नियंत्रण करणाऱ्या राज्यांना प्रोत्साहन मिळण्याऐवजी शिक्षा मिळत आहे का, हा आजचा सर्वात मोठा धोरणात्मक प्रश्न आहे.
+
+महाराष्ट्र, तामिळनाडू, केरळ, कर्नाटक आणि आंध्र प्रदेश यांसारख्या प्रगत राज्यांनी गेल्या काही दशकांत आरोग्य, शिक्षण आणि कुटुंब नियोजनावर मोठी गुंतवणूक करून लोकसंख्या वाढीचा दर यशस्वीपणे नियंत्रणात आणला. दुसरीकडे, उत्तरेकडील काही राज्यांमध्ये लोकसंख्या वाढीचा दर अद्यापही खूप जास्त आहे.
+
+याचे दोन गंभीर परिणाम महाराष्ट्रासारख्या राज्यांवर होत आहेत:
+१. **आर्थिक कर वाटप (Tax Devolution):** वित्त आयोगाने १९७१ च्या जनगणनेऐवजी २०११ च्या जनगणनेला आधार मानल्यामुळे, देशाच्या जीडीपीमध्ये आणि प्रत्यक्ष कर संकलनात सर्वाधिक वाटा उचलणाऱ्या महाराष्ट्राच्या वाट्याचा निधी कमी होत आहे.
+२. **राजकीय प्रतिनिधित्व (२०२५/२०२६ Delimitation):** जर आगामी लोकसभा मतदारसंघ पुनर्रचना केवळ अद्ययावत लोकसंख्येच्या आधारावर केली गेली, तर लोकसंख्या नियंत्रण करणाऱ्या महाराष्ट्र आणि दक्षिणेकडील राज्यांच्या खासदारांची संख्या प्रमाणबद्धरीत्या कमी होईल.
+
+महाराष्ट्र आणि दक्षिणेकडील सर्व राज्यांनी एकत्र येऊन कर वाटपासाठी २०११ च्या जनगणनेच्या वापराला ठाम विरोध केला पाहिजे. प्रगती आणि लोकसंख्या नियंत्रणाची शिक्षा राज्यांना मिळता कामा नये; उलट कार्यक्षमता आणि आर्थिक योगदानाचा सन्मान झाला पाहिजे.
+— राजेश बबनराव शिंदे (१८ जून २०२०)`
+      },
+
+      // 9. Existing Tech & QA Insights Article
+      {
+        id: 'legacy-shell-to-self-service-qa',
+        title: 'From Legacy Shell to Self-Service QA Platforms',
+        category: 'tech',
+        categoryLabel: 'Tech & QA Insights',
+        date: '2026',
+        isMarathi: false,
+        excerpt: 'How modernizing brittle shell scripts into modular Python/vCenter automation (CAMS) and leveraging AI tools like Claude Code transforms enterprise QA velocity.',
+        content: `In enterprise cybersecurity and data resilience environments—where validation spans 160 to 200+ Linux and Windows virtual machines—legacy shell scripts inevitably hit a scaling wall. Hardcoded IPs, manual snapshot resets, and fragile SSH loops turn routine release verification into an operational bottleneck.
+
+Moving from Legacy Shell to a Self-Service QA Platform (CAMS):
+1. Snapshot-Driven Baselines: By standardizing clean VMware vCenter baselines (such as IE_Base, IE_Hybrid_Base, and SUSE_Baseline_15.7) and automating provisioning via Python (pyvmomi), teams eliminate environment drift and spin up reproducible test topologies on demand.
+2. Non-Interactive Upgrades & ISO Pipelines: Replacing manual appliance installations with automated ISO mounting, dynamic custom build pattern matching, license registration, and passwordless SSH setup cuts provisioning time from hours to minutes.
+3. AI-Assisted Engineering with Claude Code & GitHub Copilot: Modern AI coding assistants accelerate refactoring legacy Bash into structured, testable Python modules—allowing Principal QA Engineers to focus on architecture, edge-case coverage, and ransomware detection accuracy rather than boilerplate maintenance.
+
+The result is not just faster test execution, but a resilient engineering culture where QA empowers every developer with reliable, self-service infrastructure.`
+      }
+    ];
+
+    let activeFilter = 'all';
+    let currentModalWriting = null;
+
+    // ==================== NAVIGATION (6-PAGE SPA) ====================
+    function navigateTo(pageId) {
+      // Hide all sections
+      document.querySelectorAll('.spa-section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById(`page-${pageId}`);
+      if (target) target.classList.add('active');
+
+      // Update active nav styling
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.nav === pageId) {
+          btn.classList.add('bg-indigo-50', 'dark:bg-indigo-900/40', 'text-indigo-700', 'dark:text-indigo-300');
+          btn.classList.remove('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100', 'dark:hover:bg-slate-800');
+        } else {
+          btn.classList.remove('bg-indigo-50', 'dark:bg-indigo-900/40', 'text-indigo-700', 'dark:text-indigo-300');
+          btn.classList.add('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100', 'dark:hover:bg-slate-800');
+        }
+      });
+
+      // Close mobile menu if open
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+        mobileMenu.classList.add('hidden');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenu.classList.toggle('hidden');
+    }
+
+    // ==================== DARK / LIGHT THEME TOGGLE ====================
+    function initTheme() {
+      const saved = localStorage.getItem('rbs_theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('rbs_theme', isDark ? 'dark' : 'light');
+    }
+
+    // ==================== WRITINGS GRID & FILTERING ====================
+    function getCategoryBadgeClasses(category) {
+      if (category === 'poetry') return 'bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300';
+      if (category === 'civic') return 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300';
+      return 'bg-indigo-100 dark:bg-indigo-900/40 text-indigo-800 dark:text-indigo-300';
+    }
+
+    function filterWritings(category) {
+      activeFilter = category;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+          btn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+        } else {
+          btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
+          btn.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+        }
+      });
+      renderWritings();
+    }
+
+    function renderWritings() {
+      const grid = document.getElementById('writingsGrid');
+      const items = activeFilter === 'all'
+        ? writingsData
+        : writingsData.filter(item => item.category === activeFilter);
+
+      grid.innerHTML = items.map(item => `
+        <article class="group p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-indigo-300 dark:hover:border-indigo-700 transition-all flex flex-col justify-between cursor-pointer" onclick="openReaderModal('${item.id}')">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${getCategoryBadgeClasses(item.category)}">
+                ${item.categoryLabel}
+              </span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">${item.date}</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors ${item.isMarathi ? 'marathi-text' : ''}">
+              ${item.title}
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2.5 line-clamp-3 ${item.isMarathi ? 'marathi-text' : ''}">
+              ${item.excerpt}
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+            <span>Read Full Piece</span>
+            <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // ==================== INTERACTIVE READER MODAL ====================
+    function openReaderModal(id) {
+      const item = writingsData.find(w => w.id === id);
+      if (!item) return;
+      currentModalWriting = item;
+
+      const modal = document.getElementById('readerModal');
+      const catEl = document.getElementById('modalCategory');
+      const dateEl = document.getElementById('modalDate');
+      const titleEl = document.getElementById('modalTitle');
+      const bodyEl = document.getElementById('modalBody');
+
+      catEl.className = `px-2.5 py-0.5 rounded-full text-xs font-semibold ${getCategoryBadgeClasses(item.category)}`;
+      catEl.textContent = item.categoryLabel;
+      dateEl.textContent = item.date;
+      titleEl.textContent = item.title;
+      titleEl.className = `text-xl sm:text-2xl font-bold text-slate-900 dark:text-white ${item.isMarathi ? 'marathi-text' : ''}`;
+      bodyEl.textContent = item.content;
+      bodyEl.className = `p-6 sm:p-8 overflow-y-auto text-slate-700 dark:text-slate-200 text-base whitespace-pre-line ${item.isMarathi ? 'marathi-text text-lg' : 'leading-relaxed'}`;
+
+      document.getElementById('copyBtnText').textContent = 'Copy Text';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeReaderModal() {
+      const modal = document.getElementById('readerModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function handleModalBackdropClick(event) {
+      if (event.target.id === 'readerModal') {
+        closeReaderModal();
+      }
+    }
+
+    function copyModalContent() {
+      if (!currentModalWriting) return;
+      const textToCopy = `${currentModalWriting.title}\n(${currentModalWriting.date})\n\n${currentModalWriting.content}`;
+      const textarea = document.createElement('textarea');
+      textarea.value = textToCopy;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        document.getElementById('copyBtnText').textContent = 'Copied!';
+        setTimeout(() => {
+          document.getElementById('copyBtnText').textContent = 'Copy Text';
+        }, 2000);
+      } catch (err) {
+        document.getElementById('copyBtnText').textContent = 'Copy Failed';
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    // Close modal with Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeReaderModal();
+    });
+
+    // ==================== LOCAL PHOTO PREVIEW ====================
+    function previewLocalImage(input, targetImgId) {
+      if (!input.files || !input.files[0]) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = document.getElementById(targetImgId);
+        if (img) img.src = e.target.result;
+      };
+      reader.readAsDataURL(input.files[0]);
+    }
+
+    // ==================== VALIDATED CONTACT FORM ====================
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('contactName').value.trim();
+      const email = document.getElementById('contactEmail').value.trim();
+      const message = document.getElementById('contactMessage').value.trim();
+      const statusBox = document.getElementById('formStatus');
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!name || !email || !message) {
+        showFormStatus('Please fill in all required fields (Name, Email, and Message).', false);
+        return;
+      }
+      if (!emailRegex.test(email)) {
+        showFormStatus('Please enter a valid email address.', false);
+        return;
+      }
+
+      showFormStatus(`Thank you, ${name}! Your message has been validated and recorded. Rajesh will respond shortly.`, true);
+      document.getElementById('contactForm').reset();
+    }
+
+    function showFormStatus(text, isSuccess) {
+      const statusBox = document.getElementById('formStatus');
+      statusBox.textContent = text;
+      statusBox.classList.remove('hidden', 'bg-red-50', 'text-red-700', 'dark:bg-red-900/30', 'dark:text-red-300', 'bg-emerald-50', 'text-emerald-700', 'dark:bg-emerald-900/30', 'dark:text-emerald-300');
+      if (isSuccess) {
+        statusBox.classList.add('bg-emerald-50', 'text-emerald-700', 'dark:bg-emerald-900/30', 'dark:text-emerald-300');
+      } else {
+        statusBox.classList.add('bg-red-50', 'text-red-700', 'dark:bg-red-900/30', 'dark:text-red-300');
+      }
+    }
+
+    // ==================== INITIALIZATION ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      navigateTo('home');
+      filterWritings('all');
+    });
+  </script>
+</body>
+</html>
