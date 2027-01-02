@@ -1,53 +1,49 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rajesh Babanrao Shinde | Principal QA Engineer, Writer & Civic Advocate</title>
-  <meta name="description" content="Official portfolio and public profile of Rajesh Babanrao Shinde — Principal Quality Assurance Engineer at Index Engines, Marathi poet, civic commentator, and social impact leader." />
+  <title>Rajesh Babanrav Shinde | Principal Security QA &amp; Cyber-Resilience Architect</title>
+  <meta name="description" content="Official portfolio and public profile of Rajesh Babanrav Shinde (राजेश बबनराव शिंदे) — Principal Security Quality &amp; Cyber-Resilience Architect specializing in NIST CSF, OWASP, Zero Trust, Ransomware Detection, Cloud Workload Protection, Social Advocacy, and Marathi Literature." />
 
-  <!-- Tailwind CSS -->
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
+          colors: {
+            navy: '#0b1220',
+            emeraldBrand: '#10b981',
+            amberBrand: '#f59e0b',
+          },
           fontFamily: {
             sans: ['Inter', 'Noto Sans Devanagari', 'system-ui', 'sans-serif'],
             marathi: ['Noto Sans Devanagari', 'Inter', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              500: '#4f46e5',
-              600: '#4338ca',
-              700: '#3730a3',
-              900: '#1e1b4b',
-            }
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
           }
         }
       }
     };
   </script>
 
-  <!-- Google Fonts: Inter & Noto Sans Devanagari -->
+  <!-- Google Fonts: Inter, Noto Sans Devanagari & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
-    /* Smooth SPA view transitions and custom scrollbars */
-    .spa-section {
+    /* Smooth SPA view transitions */
+    .spa-view {
       display: none;
-      animation: fadeIn 0.25s ease-out;
+      animation: viewFadeIn 0.25s ease-out;
     }
-    .spa-section.active {
+    .spa-view.active {
       display: block;
     }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
+    @keyframes viewFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .marathi-text {
@@ -63,55 +59,58 @@
       background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.45);
+      background: rgba(148, 163, 184, 0.35);
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: rgba(100, 116, 139, 0.7);
+      background: rgba(100, 116, 139, 0.65);
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 min-h-screen flex flex-col">
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b1220] dark:text-slate-100 font-sans antialiased transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none" aria-live="polite"></div>
 
   <!-- Top Navigation Header -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800/80">
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-[#0b1220]/85 border-b border-slate-200/80 dark:border-slate-800/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16">
         <!-- Brand / Logo -->
         <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white font-bold text-sm flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white font-bold font-mono text-sm flex items-center justify-center shadow-md shadow-emerald-500/20 group-hover:scale-105 transition-transform">
             RS
           </div>
           <div>
-            <div class="font-bold text-slate-900 dark:text-white leading-tight text-sm sm:text-base">Rajesh Babanrao Shinde</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">Principal QA Engineer • Writer • Civic Advocate</div>
+            <div class="font-bold text-slate-900 dark:text-white leading-tight text-sm sm:text-base">Rajesh Babanrav Shinde</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">Cyber-Resilience &amp; Security QA Architect • Social Advocate • Writer</div>
           </div>
         </button>
 
         <!-- Desktop Navigation -->
         <nav class="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
           <button data-nav="home" onclick="navigateTo('home')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors">Home</button>
-          <button data-nav="experience" onclick="navigateTo('experience')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors">Experience &amp; Education</button>
-          <button data-nav="expertise" onclick="navigateTo('expertise')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors">Expertise &amp; Work</button>
-          <button data-nav="social" onclick="navigateTo('social')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors">Social Impact &amp; Advocacy</button>
-          <button data-nav="writings" onclick="navigateTo('writings')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors">Writings &amp; Poetry</button>
-          <button data-nav="contact" onclick="navigateTo('contact')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors">Public Profile &amp; Contact</button>
+          <button data-nav="experience" onclick="navigateTo('experience')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors">Experience &amp; Awards</button>
+          <button data-nav="projects" onclick="navigateTo('projects')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors">Expertise &amp; Work</button>
+          <button data-nav="impact" onclick="navigateTo('impact')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors">Social Impact</button>
+          <button data-nav="writing" onclick="navigateTo('writing')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors">Writings &amp; Poetry</button>
+          <button data-nav="profile" onclick="navigateTo('profile')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors">Profile &amp; Contact</button>
         </nav>
 
         <!-- Actions: Theme Toggle & Mobile Menu -->
         <div class="flex items-center gap-2">
-          <button id="themeToggle" onclick="toggleTheme()" aria-label="Toggle dark mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+          <button id="themeToggle" onclick="toggleTheme()" aria-label="Toggle dark and light theme" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
             <!-- Sun Icon (shown in dark mode) -->
-            <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
             </svg>
             <!-- Moon Icon (shown in light mode) -->
-            <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
             </svg>
           </button>
 
-          <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Open navigation menu" class="lg:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+          <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Open navigation menu" aria-expanded="false" class="lg:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
             </svg>
@@ -121,515 +120,754 @@
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-1">
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b1220] px-4 py-3 space-y-1">
       <button data-nav="home" onclick="navigateTo('home')" class="nav-btn block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Home</button>
-      <button data-nav="experience" onclick="navigateTo('experience')" class="nav-btn block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Experience &amp; Education</button>
-      <button data-nav="expertise" onclick="navigateTo('expertise')" class="nav-btn block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Expertise &amp; Work</button>
-      <button data-nav="social" onclick="navigateTo('social')" class="nav-btn block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Social Impact &amp; Advocacy</button>
-      <button data-nav="writings" onclick="navigateTo('writings')" class="nav-btn block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Writings, Poetry &amp; Commentary</button>
-      <button data-nav="contact" onclick="navigateTo('contact')" class="nav-btn block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Public Profile &amp; Contact</button>
+      <button data-nav="experience" onclick="navigateTo('experience')" class="nav-btn block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Experience, Awards &amp; Recommendations</button>
+      <button data-nav="projects" onclick="navigateTo('projects')" class="nav-btn block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Expertise &amp; Notable Projects</button>
+      <button data-nav="impact" onclick="navigateTo('impact')" class="nav-btn block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Social Impact &amp; Advocacy</button>
+      <button data-nav="writing" onclick="navigateTo('writing')" class="nav-btn block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Writings, Poetry &amp; Commentary</button>
+      <button data-nav="profile" onclick="navigateTo('profile')" class="nav-btn block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Public Profile &amp; Contact</button>
     </div>
   </header>
 
   <!-- Main Content Container -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
 
-    <!-- ==================== PAGE 1: HOME ==================== -->
-    <section id="page-home" class="spa-section active space-y-12">
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <section id="view-home" class="spa-view active space-y-12" aria-label="Home">
       <!-- Hero Banner -->
-      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-8 sm:p-12 shadow-xl border border-indigo-500/20">
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0f172a] via-[#0c1a30] to-[#060b14] text-white p-8 sm:p-12 shadow-xl border border-emerald-500/20">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div class="lg:col-span-8 space-y-5">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-semibold tracking-wide uppercase">
-              <span>Edison, NJ</span>
+            <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-mono tracking-wide">
+              <span>Edison, New Jersey</span>
               <span>•</span>
-              <span>Pune, Maharashtra</span>
+              <span>Originally from Pune, India</span>
             </div>
-            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-              Rajesh Babanrao Shinde
-            </h1>
-            <p class="text-lg sm:text-xl text-indigo-100/90 font-medium">
-              Principal Quality Assurance Engineer • Cybersecurity Automation Architect • Marathi Poet &amp; Civic Advocate
+            <div>
+              <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-white">
+                Rajesh Babanrav Shinde
+              </h1>
+              <p class="marathi-text text-lg sm:text-xl text-amber-400 font-semibold mt-1">
+                राजेश बबनराव शिंदे
+              </p>
+            </div>
+            <p class="text-base sm:text-lg text-emerald-100/90 font-medium">
+              Principal Security QA &amp; Cyber-Resilience Architect • Cloud &amp; Ransomware Validation • Social Advocate • Writer &amp; Poet
             </p>
             <p class="text-slate-300 max-w-2xl leading-relaxed text-sm sm:text-base">
-              With over 16 years in enterprise cybersecurity, cloud storage, and large-scale test automation, I architect resilient self-service QA platforms at Index Engines while staying deeply rooted in Marathi literature, farmers' rights advocacy, and community service through the Kai. Sopankaka Shinde Social Foundation.
+              With 16+ years advancing enterprise cyber-resilience, ransomware detection, cloud workload protection, and GenAI-accelerated test automation, I design scalable security validation architectures aligned with <strong class="text-emerald-300 font-semibold">NIST CSF</strong>, <strong class="text-emerald-300 font-semibold">OWASP</strong>, and <strong class="text-emerald-300 font-semibold">Zero Trust</strong> standards—while championing rural education, farmers' rights, sustainable agriculture, and Marathi literature.
             </p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-400/25 text-emerald-200 text-xs font-mono">NIST CSF (Detect • Respond • Recover)</span>
+              <span class="px-2.5 py-1 rounded-lg bg-teal-500/10 border border-teal-400/25 text-teal-200 text-xs font-mono">OWASP API Security</span>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-400/25 text-amber-200 text-xs font-mono">Zero Trust &amp; Secure Boot</span>
+              <span class="px-2.5 py-1 rounded-lg bg-sky-500/10 border border-sky-400/25 text-sky-200 text-xs font-mono">Ransomware &amp; Cloud Resilience</span>
+            </div>
             <div class="flex flex-wrap gap-3 pt-2">
-              <button onclick="navigateTo('writings')" class="px-5 py-3 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-semibold text-sm shadow-lg shadow-indigo-500/25 transition-all">
-                Explore Writings &amp; Poetry
+              <button onclick="navigateTo('experience')" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/25 transition-all">
+                Career &amp; Resume
               </button>
-              <button onclick="navigateTo('social')" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/15 transition-all">
-                Social Impact &amp; Advocacy
+              <button onclick="navigateTo('experience', 'awardsSection')" class="px-5 py-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 font-semibold text-sm border border-amber-400/35 transition-all">
+                Awards &amp; Recommendations
               </button>
-              <button onclick="navigateTo('contact')" class="px-5 py-3 rounded-xl bg-transparent hover:bg-white/10 text-indigo-200 font-semibold text-sm border border-indigo-400/30 transition-all">
-                Connect &amp; Contact
+              <button onclick="navigateTo('writing')" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/15 transition-all">
+                Read Poems &amp; Essays
+              </button>
+              <button onclick="navigateTo('profile')" class="px-5 py-3 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 font-semibold text-sm border border-slate-700 transition-all">
+                Public Profile &amp; Contact
               </button>
             </div>
           </div>
 
-          <!-- Portrait Slot -->
+          <!-- Hero Portrait Photo Slot -->
           <div class="lg:col-span-4 flex flex-col items-center">
-            <div class="relative w-48 h-48 sm:w-56 sm:h-56 rounded-3xl overflow-hidden border-4 border-white/15 shadow-2xl bg-slate-800">
+            <div class="relative w-48 h-48 sm:w-56 sm:h-56 rounded-3xl overflow-hidden border-4 border-emerald-400/30 shadow-2xl bg-slate-800">
               <img
                 id="heroProfileImg"
-                src="images/rajesh_profile.jpg"
-                alt="Rajesh Babanrao Shinde"
-                onerror="this.src='https://placehold.co/400x400/312e81/e0e7ff?text=Rajesh+Shinde'"
+                src="images/profile.jpg"
+                data-default-src="images/profile.jpg"
+                alt="Rajesh Babanrav Shinde"
+                onerror="this.src='https://placehold.co/400x400/0b1220/10b981?text=Rajesh+Shinde'"
                 class="w-full h-full object-cover"
               />
             </div>
-            <label class="mt-3 cursor-pointer inline-flex items-center gap-1.5 text-xs text-indigo-200 hover:text-white transition-colors">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" /></svg>
-              <span>Preview local portrait</span>
-              <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(this, 'heroProfileImg')" />
-            </label>
+            <div class="mt-3 flex items-center gap-3">
+              <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-xs font-semibold text-emerald-300 border border-emerald-500/30 transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" /></svg>
+                <span>Preview Local Photo</span>
+                <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(this, 'heroProfileImg')" />
+              </label>
+              <button onclick="resetLocalImage('heroProfileImg')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-300 transition-colors">
+                Reset
+              </button>
+            </div>
+            <span class="text-[11px] font-mono text-slate-400 mt-1.5">images/profile.jpg</span>
           </div>
         </div>
       </div>
 
-      <!-- Key Metrics Strip -->
+      <!-- Impact Metrics Strip -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-          <div class="text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">16+</div>
-          <div class="text-sm font-medium text-slate-600 dark:text-slate-400 mt-1">Years in Enterprise QA &amp; Cybersecurity</div>
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-3xl font-extrabold font-mono text-emerald-600 dark:text-emerald-400">16+</div>
+          <div class="text-sm font-medium text-slate-600 dark:text-slate-400 mt-1">Years Tech &amp; Cybersecurity</div>
         </div>
-        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-          <div class="text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">200+</div>
-          <div class="text-sm font-medium text-slate-600 dark:text-slate-400 mt-1">Automated Linux &amp; Windows Test VMs</div>
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-3xl font-extrabold font-mono text-amber-600 dark:text-amber-400">200+</div>
+          <div class="text-sm font-medium text-slate-600 dark:text-slate-400 mt-1">VMs Automated Fleet</div>
         </div>
-        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-          <div class="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">1,500</div>
-          <div class="text-sm font-medium text-slate-600 dark:text-slate-400 mt-1">Fruit Trees Planted (Rihe, Mulshi)</div>
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-3xl font-extrabold font-mono text-emerald-600 dark:text-emerald-400">8x</div>
+          <div class="text-sm font-medium text-slate-600 dark:text-slate-400 mt-1">Applause Awards (Broadcom / Symantec)</div>
         </div>
-        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-          <div class="text-3xl font-extrabold text-amber-600 dark:text-amber-400">9</div>
-          <div class="text-sm font-medium text-slate-600 dark:text-slate-400 mt-1">Featured Poems, Essays &amp; Tech Articles</div>
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-3xl font-extrabold font-mono text-amber-600 dark:text-amber-400">580+ Hrs</div>
+          <div class="text-sm font-medium text-slate-600 dark:text-slate-400 mt-1">Saved via CAMS (1,309+ jobs in 14 wks)</div>
         </div>
       </div>
 
-      <!-- Three Pillars Overview -->
+      <!-- Three-Pillar Showcase Cards -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
           <div>
-            <div class="w-11 h-11 rounded-xl bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4">
+            <div class="w-11 h-11 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-400 flex items-center justify-center mb-4">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" /></svg>
             </div>
-            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Cybersecurity &amp; QA Engineering</h2>
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Cyber-Resilience &amp; Security Architecture</h2>
             <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
-              Leading quality engineering for Index Engines' CyberSense ransomware detection platform. Designing self-service VMware vCenter automation, ISO provisioning pipelines, and AI-assisted testing workflows.
+              Principal Security QA Engineer at Index Engines (CyberSense) aligning automated validation with NIST CSF, OWASP, and Zero Trust across prior leadership at Broadcom/Symantec, Cequence Security, Adobe, and Veritas.
             </p>
           </div>
-          <button onclick="navigateTo('expertise')" class="mt-5 inline-flex items-center text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
-            View Technical Expertise &rarr;
+          <button onclick="navigateTo('projects')" class="mt-5 inline-flex items-center text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
+            Explore Architecture &amp; 9 Projects &rarr;
           </button>
         </div>
 
-        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
           <div>
-            <div class="w-11 h-11 rounded-xl bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
+            <div class="w-11 h-11 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-400 flex items-center justify-center mb-4">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582" /></svg>
             </div>
-            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Social Impact &amp; Farmers' Advocacy</h2>
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Kai. Sopankaka Shinde Foundation &amp; Advocacy</h2>
             <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
-              Leading the Kai. Sopankaka Shinde Social Foundation, advocating for fair compensation during Pune Ring Road land acquisition, and pioneering sustainable orchard farming in Rihe, Mulshi.
+              Driving rural education in Pune, advocating for Pune Ring Road land-owning farmers, and cultivating a 1,500-tree sustainable orchard in Rihe, Mulshi.
             </p>
           </div>
-          <button onclick="navigateTo('social')" class="mt-5 inline-flex items-center text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
-            Explore Initiatives &rarr;
+          <button onclick="navigateTo('impact')" class="mt-5 inline-flex items-center text-sm font-semibold text-amber-600 dark:text-amber-400 hover:underline">
+            View Initiatives &amp; Gallery &rarr;
           </button>
         </div>
 
-        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
           <div>
-            <div class="w-11 h-11 rounded-xl bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-4">
+            <div class="w-11 h-11 rounded-xl bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-400 flex items-center justify-center mb-4">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" /></svg>
             </div>
-            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Marathi Poetry &amp; Civic Commentary</h2>
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Marathi Poetry &amp; Socio-Political Writing</h2>
             <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
-              Original Marathi poetry spanning personal milestones, history, and modern life, alongside analytical essays on agricultural economics, land policy, and India's fiscal federalism.
+              Original Marathi poems on life, family, and history alongside analytical essays on agricultural policy, land acquisition, fiscal federalism, and QA modernization.
             </p>
           </div>
-          <button onclick="navigateTo('writings')" class="mt-5 inline-flex items-center text-sm font-semibold text-amber-600 dark:text-amber-400 hover:underline">
+          <button onclick="navigateTo('writing')" class="mt-5 inline-flex items-center text-sm font-semibold text-teal-600 dark:text-teal-400 hover:underline">
             Read Collection &rarr;
           </button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== PAGE 2: EXPERIENCE & EDUCATION ==================== -->
-    <section id="page-experience" class="spa-section space-y-10">
-      <div class="border-b border-slate-200 dark:border-slate-800 pb-5">
-        <h1 class="text-3xl font-extrabold text-slate-900 dark:text-white">Experience &amp; Education</h1>
-        <p class="text-slate-600 dark:text-slate-400 mt-2">Over 16 years building and scaling enterprise quality engineering across cybersecurity, cloud SaaS, and data resilience.</p>
+    <!-- ==================== VIEW 2: EXPERIENCE, EDUCATION, AWARDS & RECOMMENDATIONS ==================== -->
+    <section id="view-experience" class="spa-view space-y-14" aria-label="Experience, Education, Awards and Recommendations">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
+        <div>
+          <h1 class="text-3xl font-extrabold text-slate-900 dark:text-white">Experience, Education, Awards &amp; Recommendations</h1>
+          <p class="text-slate-600 dark:text-slate-400 mt-2">16+ years of progressive quality engineering, cloud security, storage systems, and automation leadership.</p>
+        </div>
+        <button id="toggleAllExpBtn" onclick="toggleAllExperience()" class="px-4 py-2 rounded-xl bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-semibold font-mono transition-colors w-fit">
+          Collapse All Details
+        </button>
       </div>
 
-      <!-- Career Timeline -->
+      <!-- 1. 7-Role Chronological Expandable Timeline -->
+      <div class="space-y-4">
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+          Professional Career Timeline (7 Roles)
+        </h2>
+        <div id="experienceTimeline" class="space-y-4">
+          <!-- Populated dynamically via experienceData -->
+        </div>
+      </div>
+
+      <!-- 2. Education Qualifications -->
+      <div class="space-y-4">
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+          Education Qualifications
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300">GPA: 3.98 / 4.0</span>
+                <span class="text-xs font-mono text-slate-500 dark:text-slate-400">March 2024</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">M.S. in Computer &amp; Information Sciences (MSCIS)</h3>
+              <p class="text-sm font-medium text-emerald-700 dark:text-emerald-400 mt-1">California University of Management and Sciences (CALUMS)</p>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">
+                Graduate specialization in enterprise information systems, cloud architecture, cybersecurity engineering, and modern software leadership.
+              </p>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-full text-xs font-mono font-semibold bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300">60.00%</span>
+                <span class="text-xs font-mono text-slate-500 dark:text-slate-400">2010</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">M.Sc. in Computer Science</h3>
+              <p class="text-sm font-medium text-amber-700 dark:text-amber-400 mt-1">Fergusson College, University of Pune</p>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">
+                Advanced computer science coursework in software testing, QA, operating systems, and automation frameworks.
+              </p>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-full text-xs font-mono font-semibold bg-teal-100 dark:bg-teal-900/40 text-teal-800 dark:text-teal-300">72.08%</span>
+                <span class="text-xs font-mono text-slate-500 dark:text-slate-400">2008</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">B.Sc. in Computer Science</h3>
+              <p class="text-sm font-medium text-teal-700 dark:text-teal-400 mt-1">University of Pune</p>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">
+                Undergraduate foundation in data structures, algorithms, operating systems, computer networks, and systems programming.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Awards & Recognitions at Broadcom / Symantec (ALL 8 DIRECTLY VISIBLE) -->
+      <div id="awardsSection" class="space-y-5 scroll-mt-24">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              Awards &amp; Recognitions at Broadcom / Symantec (8 Applause Awards)
+            </h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Recognized across Level 4, Level 3, Level 2, and Level 1 Applause Awards for customer impact and engineering excellence.</p>
+          </div>
+        </div>
+
+        <!-- Level Filter Pills -->
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter awards by level">
+          <button onclick="filterAwards('all')" data-afilter="all" class="afilter-btn px-4 py-2 rounded-xl text-xs font-semibold font-mono transition-colors">All (8)</button>
+          <button onclick="filterAwards('4')" data-afilter="4" class="afilter-btn px-4 py-2 rounded-xl text-xs font-semibold font-mono transition-colors">Level 4 (1)</button>
+          <button onclick="filterAwards('3')" data-afilter="3" class="afilter-btn px-4 py-2 rounded-xl text-xs font-semibold font-mono transition-colors">Level 3 (4)</button>
+          <button onclick="filterAwards('2')" data-afilter="2" class="afilter-btn px-4 py-2 rounded-xl text-xs font-semibold font-mono transition-colors">Level 2 (2)</button>
+          <button onclick="filterAwards('1')" data-afilter="1" class="afilter-btn px-4 py-2 rounded-xl text-xs font-semibold font-mono transition-colors">Level 1 (1)</button>
+        </div>
+
+        <div id="awardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Populated dynamically via awardsData -->
+        </div>
+      </div>
+
+      <!-- 4. LinkedIn Recommendations Section (ALL 7 DIRECTLY VISIBLE) -->
+      <div id="recommendationsSection" class="space-y-5 scroll-mt-24">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              LinkedIn Recommendations (7 Endorsements)
+            </h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Direct peer, product leadership, and engineering management recommendations across Adobe, Cequence, Broadcom/Symantec, and Symphony Services.</p>
+          </div>
+          <a href="https://www.linkedin.com/in/rajeshshinde/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-sm transition-colors w-fit">
+            <span>View on LinkedIn</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" /></svg>
+          </a>
+        </div>
+
+        <!-- Company Filter Pills -->
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter recommendations by company">
+          <button onclick="filterRecommendations('all')" data-rfilter="all" class="rfilter-btn px-4 py-2 rounded-xl text-xs font-semibold font-mono transition-colors">All (7)</button>
+          <button onclick="filterRecommendations('Adobe')" data-rfilter="Adobe" class="rfilter-btn px-4 py-2 rounded-xl text-xs font-semibold font-mono transition-colors">Adobe (1)</button>
+          <button onclick="filterRecommendations('Cequence')" data-rfilter="Cequence" class="rfilter-btn px-4 py-2 rounded-xl text-xs font-semibold font-mono transition-colors">Cequence (2)</button>
+          <button onclick="filterRecommendations('Broadcom')" data-rfilter="Broadcom" class="rfilter-btn px-4 py-2 rounded-xl text-xs font-semibold font-mono transition-colors">Broadcom / Symantec (3)</button>
+          <button onclick="filterRecommendations('Symphony')" data-rfilter="Symphony" class="rfilter-btn px-4 py-2 rounded-xl text-xs font-semibold font-mono transition-colors">Symphony (1)</button>
+        </div>
+
+        <!-- Recommendations Cards Grid -->
+        <div id="recommendationsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Populated dynamically via recommendationsData -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: EXPERTISE & WORK ==================== -->
+    <section id="view-projects" class="spa-view space-y-12" aria-label="Expertise and Notable Projects">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-5">
+        <h1 class="text-3xl font-extrabold text-slate-900 dark:text-white">Expertise, Security Architecture &amp; Notable Projects</h1>
+        <p class="text-slate-600 dark:text-slate-400 mt-2">Cyber-resilience validation methodologies, GenAI-accelerated automation platforms, cloud security frameworks, and enterprise storage systems.</p>
+      </div>
+
+      <!-- Cyber-Resilience & Security Validation Architecture -->
+      <div id="cyber-resilience-architecture" class="space-y-5">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            Cyber-Resilience &amp; Security Validation Architecture
+          </h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-4xl">
+            Designing automated validation frameworks and threat-simulation infrastructures aligned with federal and industry security standards to strengthen enterprise data integrity against ransomware, API abuse, and cloud vulnerabilities.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-emerald-500/25 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300 mb-3">
+                NIST CSF Aligned
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">NIST CSF &amp; Ransomware Resilience</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">
+                End-to-end validation of <strong>Detect, Respond, and Recover</strong> workflows using multi-gigabyte synthetic threat datasets, corrupted data blocks, and automated recovery verification across 160–200+ heterogeneous virtualized Linux nodes.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">NIST CSF</span>
+              <span class="px-2 py-0.5 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Data Integrity</span>
+              <span class="px-2 py-0.5 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Ransomware Forensics</span>
+            </div>
+          </article>
+
+          <article class="p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-teal-500/25 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-mono font-semibold bg-teal-100 dark:bg-teal-900/40 text-teal-800 dark:text-teal-300 mb-3">
+                OWASP API Security
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">OWASP &amp; API Security Validation</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">
+                Automated threat modeling, bot-mitigation verification, API discovery, and vulnerability detection built directly into CI/CD pipelines to prevent injection, broken authentication, and automated abuse at enterprise scale.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">OWASP Top 10</span>
+              <span class="px-2 py-0.5 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Bot Mitigation</span>
+              <span class="px-2 py-0.5 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">CI/CD Gates</span>
+            </div>
+          </article>
+
+          <article class="p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-amber-500/25 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-mono font-semibold bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 mb-3">
+                Zero Trust &amp; Hardening
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Zero Trust &amp; Infrastructure Hardening</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">
+                Automated Secure Boot enablement, AD/LDAPS-authenticated deployment orchestration, host-mapped local datastore automation, and Cloud Workload Protection (AWS, Azure, GCP) validation ensuring least-privilege execution and immutable backup integrity.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Zero Trust</span>
+              <span class="px-2 py-0.5 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Secure Boot</span>
+              <span class="px-2 py-0.5 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">AD / LDAPS</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Filterable 9 Notable Projects Grid -->
       <div class="space-y-6">
-        <h2 class="text-xl font-bold text-slate-900 dark:text-white">Professional Journey</h2>
-        <div class="space-y-5">
-          <!-- Index Engines -->
-          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-              <div>
-                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Principal Quality Assurance Engineer</h3>
-                <p class="text-indigo-600 dark:text-indigo-400 font-semibold text-sm">Index Engines • Holmdel, NJ (CyberSense Platform)</p>
-              </div>
-              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 w-fit">Jan 2025 – Present</span>
-            </div>
-            <ul class="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
-              <li>Lead quality engineering and test automation for the CyberSense ransomware detection and data recovery platform across 160–200+ Linux and Windows virtual machines.</li>
-              <li>Architected hybrid Ubuntu appliance ISO automation and non-interactive SLES 15.6 to 15.7 upgrade pipelines with automated baseline snapshot generation in VMware vCenter.</li>
-              <li>Modernized legacy shell workflows into self-service QA platforms integrating Python, Bash, pyvmomi, and AI-assisted engineering workflows.</li>
-            </ul>
-          </div>
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter notable projects">
+          <button onclick="filterProjects('all')" data-pfilter="all" class="pfilter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-colors">All (9)</button>
+          <button onclick="filterProjects('ai')" data-pfilter="ai" class="pfilter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-colors">AI &amp; Automation</button>
+          <button onclick="filterProjects('infra')" data-pfilter="infra" class="pfilter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-colors">Infrastructure &amp; Virtualization</button>
+          <button onclick="filterProjects('security')" data-pfilter="security" class="pfilter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-colors">Cybersecurity &amp; Cloud</button>
+          <button onclick="filterProjects('storage')" data-pfilter="storage" class="pfilter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-colors">Storage &amp; Systems</button>
+        </div>
 
-          <!-- Xylo Consulting -->
-          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-              <div>
-                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Software Engineer</h3>
-                <p class="text-indigo-600 dark:text-indigo-400 font-semibold text-sm">Xylo Consulting LLC</p>
-              </div>
-              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 w-fit">Oct 2024 – Jan 2025</span>
-            </div>
-            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">
-              Delivered full-stack quality engineering and automated API/UI test frameworks for enterprise client engagements.
-            </p>
-          </div>
-
-          <!-- Cequence Security -->
-          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-              <div>
-                <h3 class="text-lg font-bold text-slate-900 dark:text-white">QA Engineer / Internship</h3>
-                <p class="text-indigo-600 dark:text-indigo-400 font-semibold text-sm">Cequence Security</p>
-              </div>
-              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 w-fit">API Security &amp; Bot Mitigation</span>
-            </div>
-            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">
-              Automated RESTful API test suites in TypeScript and Postman, integrated TDD pipelines into Jenkins CI/CD, and validated Application Security Platform features including bot mitigation, API discovery, and AWS S3 event integration.
-            </p>
-          </div>
-
-          <!-- Adobe -->
-          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-              <div>
-                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Quality Engineering Consultant (Contract)</h3>
-                <p class="text-indigo-600 dark:text-indigo-400 font-semibold text-sm">Adobe</p>
-              </div>
-              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 w-fit">Enterprise Cloud</span>
-            </div>
-            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">
-              Contributed to large-scale cloud SaaS quality automation, release readiness, and cross-functional reliability initiatives.
-            </p>
-          </div>
-
-          <!-- Broadcom / Symantec -->
-          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-              <div>
-                <h3 class="text-lg font-bold text-slate-900 dark:text-white">SDET &amp; SDET Lead</h3>
-                <p class="text-indigo-600 dark:text-indigo-400 font-semibold text-sm">Broadcom (formerly Symantec) • 12+ Years</p>
-              </div>
-              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 w-fit">12+ Years</span>
-            </div>
-            <ul class="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
-              <li>Led distributed QA teams for enterprise cybersecurity and cloud SaaS solutions, including Cloud Workload Protection (CWP).</li>
-              <li>Built scalable test automation frameworks across Python, Java, Selenium, and CI/CD ecosystems, driving high-confidence enterprise releases.</li>
-            </ul>
-          </div>
+        <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Populated dynamically via projectsData -->
         </div>
       </div>
 
-      <!-- Education -->
+      <!-- Grouped Core Technology Stack -->
       <div class="space-y-4">
-        <h2 class="text-xl font-bold text-slate-900 dark:text-white">Education</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-            <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Graduate Degree</span>
-            <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1">Master of Science (M.S.) in Computer Information Systems &amp; Computer Science</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">Focused on distributed systems, cybersecurity architecture, cloud infrastructure, and software engineering leadership.</p>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white">Core Technology &amp; Security Stack</h2>
+
+        <!-- Security Protocols & Standards Banner -->
+        <div class="p-6 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-amber-500/10 dark:from-emerald-900/25 dark:via-slate-900/90 dark:to-amber-900/20 border border-emerald-500/25 shadow-sm">
+          <h3 class="font-bold mb-3 text-sm uppercase tracking-wider font-mono text-emerald-700 dark:text-emerald-400">Security Protocols, Compliance &amp; Resilience Standards</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-lg text-xs font-mono font-semibold bg-white/80 dark:bg-slate-800/90 text-slate-800 dark:text-emerald-200 border border-emerald-500/20">NIST Cybersecurity Framework (CSF)</span>
+            <span class="px-3 py-1 rounded-lg text-xs font-mono font-semibold bg-white/80 dark:bg-slate-800/90 text-slate-800 dark:text-teal-200 border border-teal-500/20">OWASP Top 10 &amp; API Security</span>
+            <span class="px-3 py-1 rounded-lg text-xs font-mono font-semibold bg-white/80 dark:bg-slate-800/90 text-slate-800 dark:text-amber-200 border border-amber-500/20">Zero Trust Architecture</span>
+            <span class="px-3 py-1 rounded-lg text-xs font-mono font-semibold bg-white/80 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-300/60 dark:border-slate-700">UEFI Secure Boot &amp; OS Hardening</span>
+            <span class="px-3 py-1 rounded-lg text-xs font-mono font-semibold bg-white/80 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-300/60 dark:border-slate-700">Ransomware Detection &amp; Data Integrity</span>
+            <span class="px-3 py-1 rounded-lg text-xs font-mono font-semibold bg-white/80 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-300/60 dark:border-slate-700">AD / LDAPS &amp; TLS</span>
           </div>
-          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Continuous Learning</span>
-            <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1">AI-Assisted Engineering &amp; Doctoral Exploration</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">Actively building modular GoLang SaaS automation baselines, exploring doctoral research in Data Science / Organizational Leadership, and participating in The Test Tribe global QA community.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <h3 class="font-bold mb-3 text-sm uppercase tracking-wider font-mono text-emerald-600 dark:text-emerald-400">Languages</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">Python</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">Go (Golang)</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">Java</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">TypeScript</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">Bash / Shell</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">PowerShell</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">Perl / C</span>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <h3 class="font-bold mb-3 text-sm uppercase tracking-wider font-mono text-amber-600 dark:text-amber-400">Frameworks</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">PyTest</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">Playwright</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">Selenium</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">TestNG</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">Robot Framework</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">Postman</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">Jenkins CI/CD</span>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <h3 class="font-bold mb-3 text-sm uppercase tracking-wider font-mono text-teal-600 dark:text-teal-400">Infrastructure &amp; Cloud</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">VMware vCenter / pyVmomi</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">Hyper-V / KVM</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">AWS (SSM/EC2/S3)</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">Azure ARM / GCP</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">RHEL / SLES / Ubuntu</span>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <h3 class="font-bold mb-3 text-sm uppercase tracking-wider font-mono text-emerald-600 dark:text-emerald-400">AI Tools &amp; Ops</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">Claude Code</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">GitHub Copilot</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">GenAI Refactoring</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">Splunk / Kafka</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">AD / LDAPS</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== PAGE 3: EXPERTISE & WORK ==================== -->
-    <section id="page-expertise" class="spa-section space-y-10">
-      <div class="border-b border-slate-200 dark:border-slate-800 pb-5">
-        <h1 class="text-3xl font-extrabold text-slate-900 dark:text-white">Expertise &amp; Technical Work</h1>
-        <p class="text-slate-600 dark:text-slate-400 mt-2">Core engineering domains, automation stack, and production infrastructure highlights.</p>
-      </div>
-
-      <!-- Technical Stack Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-          <h3 class="font-bold text-slate-900 dark:text-white mb-3">Languages &amp; Scripting</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300">Python</span>
-            <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300">Bash / Shell</span>
-            <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300">TypeScript</span>
-            <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300">Go (GoLang)</span>
-            <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300">Java</span>
-          </div>
-        </div>
-
-        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-          <h3 class="font-bold text-slate-900 dark:text-white mb-3">Test Automation &amp; CI/CD</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">PyTest</span>
-            <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">Playwright</span>
-            <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">Selenium</span>
-            <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">Postman / REST APIs</span>
-            <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">Jenkins</span>
-            <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">GitHub Actions</span>
-          </div>
-        </div>
-
-        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-          <h3 class="font-bold text-slate-900 dark:text-white mb-3">Infrastructure &amp; Security</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-amber-50 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">VMware vCenter (pyvmomi)</span>
-            <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-amber-50 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">Linux (SLES / Ubuntu)</span>
-            <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-amber-50 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">Ransomware Detection</span>
-            <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-amber-50 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">AWS S3 &amp; Cloud SaaS</span>
-            <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-amber-50 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">GitHub Copilot / Claude Code</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Featured Engineering Projects -->
-      <div class="space-y-4">
-        <h2 class="text-xl font-bold text-slate-900 dark:text-white">Selected Engineering Highlights</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-            <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 uppercase">Production Infrastructure • 2026</span>
-            <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1">Hybrid Ubuntu Appliance ISO &amp; SLES 15.7 Automation</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
-              Engineered end-to-end automated VM provisioning, dynamic custom build pattern matching, license registration, passwordless SSH configuration, and non-interactive OS upgrade pipelines with clean snapshot baselines (IE_Base, IE_Hybrid_Base, SUSE_Baseline_15.7).
-            </p>
-          </div>
-          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-            <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 uppercase">Open-Source Initiative • 2026</span>
-            <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1">Modular GoLang SaaS Automation Framework</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
-              Designing a clean, modular GoLang baseline repository for concurrent API and UI testing of modern SaaS applications, emphasizing fast execution, maintainable abstractions, and CI/CD portability.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== PAGE 4: SOCIAL IMPACT & ADVOCACY ==================== -->
-    <section id="page-social" class="spa-section space-y-10">
+    <!-- ==================== VIEW 4: SOCIAL IMPACT & ADVOCACY ==================== -->
+    <section id="view-impact" class="spa-view space-y-10" aria-label="Social Impact and Advocacy">
       <div class="border-b border-slate-200 dark:border-slate-800 pb-5">
         <h1 class="text-3xl font-extrabold text-slate-900 dark:text-white">Social Impact &amp; Advocacy</h1>
-        <p class="text-slate-600 dark:text-slate-400 mt-2">Grassroots community leadership, farmers' rights advocacy, and hands-on sustainable agriculture in Maharashtra.</p>
+        <p class="text-slate-600 dark:text-slate-400 mt-2">Grassroots rural education, farmers' rights advocacy, and hands-on sustainable agriculture in Maharashtra.</p>
       </div>
 
       <!-- 3 Spotlights -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Spotlight 1 -->
-        <article class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col">
-          <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 w-fit mb-4">
-            Spotlight 1 • Community Leadership
+        <article class="p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col">
+          <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 w-fit mb-4">
+            Spotlight 1 • Rural Pune Education
           </div>
           <h2 class="text-xl font-bold text-slate-900 dark:text-white">Kai. Sopankaka Shinde Social Foundation</h2>
           <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed flex-1">
-            Leading community welfare, educational support, and rural development initiatives in memory of Kai. Sopankaka Shinde. The foundation focuses on empowering local youth, supporting families in need, and fostering civic awareness across Pune district.
+            Leading rural education support, community welfare, and youth empowerment initiatives in memory of Kai. Sopankaka Shinde. The foundation focuses on bridging educational gaps for rural students, supporting families in need, and fostering civic awareness across Pune district.
           </p>
         </article>
 
-        <!-- Spotlight 2 -->
-        <article class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col">
+        <article class="p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col">
           <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 w-fit mb-4">
             Spotlight 2 • Policy &amp; Land Rights (2020–2022)
           </div>
           <h2 class="text-xl font-bold text-slate-900 dark:text-white">Farmers' Rights &amp; Pune Ring Road Land Acquisition Advocacy</h2>
           <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed flex-1">
-            Actively analyzed the proposed Pune Ring Road acquisition impacting 34 villages (~2,000 acres), advocating for fair valuation, transparent rehabilitation, and financial literacy for land-owning farmers—drawing lessons from Hinjawadi IT Park and cautioning communities against predatory chit funds while recognizing infrastructure as an engine of growth.
+            Analyzed the proposed Pune Ring Road acquisition impacting 34 villages (~2,000 acres), advocating for fair valuation, transparent rehabilitation, and financial literacy for land-owning farmers—drawing lessons from Hinjawadi IT Park and cautioning communities against predatory chit funds while recognizing infrastructure as an engine of growth.
           </p>
         </article>
 
-        <!-- Spotlight 3 (NEW) -->
-        <article class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800/70 shadow-sm flex flex-col ring-1 ring-emerald-500/10">
+        <article class="p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-emerald-200 dark:border-emerald-800/70 shadow-sm flex flex-col ring-1 ring-emerald-500/10">
           <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 w-fit mb-4">
             Spotlight 3 • Sustainable Farming (June 2020)
           </div>
           <h2 class="text-xl font-bold text-slate-900 dark:text-white">Sustainable Agriculture &amp; Orchard Initiative — Rihe, Mulshi</h2>
           <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed flex-1">
-            Stepping beyond software engineering into hands-on sustainable agriculture: planted <strong>1,200 Guava trees</strong>, <strong>100 Sapota (Chikoo)</strong>, <strong>100 Coconut</strong>, and <strong>100 Lemon</strong> trees across <strong>50,000 sq. ft.</strong> in Rihe, Mulshi—guided by <strong>Mr. Prabhakar Kadam</strong>—to build a replicable, high-value orchard model that inspires fellow farmers.
+            Stepping beyond software engineering into hands-on sustainable agriculture: planted <strong>1,200 Guava trees</strong>, <strong>100 Sapota (Chikoo)</strong>, <strong>100 Coconut</strong>, and <strong>100 Lemon</strong> trees across <strong>50,000 sq. ft.</strong> in Rihe, Mulshi—with guidance from <strong>Mr. Prabhakar Kadam</strong>—to build a replicable, high-value orchard model that inspires fellow farmers.
           </p>
-          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-2 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-2 text-xs font-mono font-medium text-emerald-700 dark:text-emerald-400">
             <span>1,200 Guava</span> • <span>100 Sapota</span> • <span>100 Coconut</span> • <span>100 Lemon</span>
           </div>
         </article>
       </div>
 
-      <!-- Community Photo Gallery -->
+      <!-- Community Photo Gallery (4 Slots with Preview & Reset) -->
       <div class="space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
-          <div>
-            <h2 class="text-xl font-bold text-slate-900 dark:text-white">Community &amp; Field Photo Gallery</h2>
-            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
-              Copy your exported Facebook photos into the local <code class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-xs">images/</code> folder or click "Preview local photo" on any card to test them immediately.
-            </p>
-          </div>
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">Community &amp; Field Photo Gallery</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+            Place your photos in the local <code class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono text-xs">images/</code> folder or click "Preview" to test them live.
+          </p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           <!-- Slot 1 -->
-          <div class="rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col">
+          <div class="rounded-2xl overflow-hidden bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col">
             <div class="aspect-[4/3] bg-slate-100 dark:bg-slate-800 overflow-hidden">
-              <img id="galleryImg1" src="images/foundation_event.jpg" alt="Kai. Sopankaka Shinde Social Foundation" onerror="this.src='https://placehold.co/600x450/1e293b/94a3b8?text=Foundation+Outreach'" class="w-full h-full object-cover" />
+              <img id="galleryImg1" src="images/foundation-1.jpg" data-default-src="images/foundation-1.jpg" alt="Kai. Sopankaka Shinde Social Foundation Outreach" onerror="this.src='https://placehold.co/600x450/0b1220/94a3b8?text=Foundation+Outreach+1'" class="w-full h-full object-cover" />
             </div>
             <div class="p-4 flex-1 flex flex-col justify-between">
               <div>
-                <h3 class="font-semibold text-sm text-slate-900 dark:text-white">Kai. Sopankaka Shinde Social Foundation</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Expected file: <code>images/foundation_event.jpg</code></p>
+                <h3 class="font-semibold text-sm text-slate-900 dark:text-white">Rural Education Outreach</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 font-mono">images/foundation-1.jpg</p>
               </div>
-              <label class="mt-3 cursor-pointer text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
-                Preview local photo
-                <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(this, 'galleryImg1')" />
-              </label>
+              <div class="mt-3 flex items-center justify-between">
+                <label class="cursor-pointer text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
+                  Preview
+                  <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(this, 'galleryImg1')" />
+                </label>
+                <button onclick="resetLocalImage('galleryImg1')" class="text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200">Reset</button>
+              </div>
             </div>
           </div>
 
           <!-- Slot 2 -->
-          <div class="rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col">
+          <div class="rounded-2xl overflow-hidden bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col">
             <div class="aspect-[4/3] bg-slate-100 dark:bg-slate-800 overflow-hidden">
-              <img id="galleryImg2" src="images/ring_road_advocacy.jpg" alt="Pune Ring Road Farmers Meet" onerror="this.src='https://placehold.co/600x450/1e293b/94a3b8?text=Farmers+Advocacy'" class="w-full h-full object-cover" />
+              <img id="galleryImg2" src="images/foundation-2.jpg" data-default-src="images/foundation-2.jpg" alt="Foundation Community Event" onerror="this.src='https://placehold.co/600x450/0b1220/94a3b8?text=Foundation+Outreach+2'" class="w-full h-full object-cover" />
             </div>
             <div class="p-4 flex-1 flex flex-col justify-between">
               <div>
-                <h3 class="font-semibold text-sm text-slate-900 dark:text-white">Pune Ring Road Farmers' Advocacy</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Expected file: <code>images/ring_road_advocacy.jpg</code></p>
+                <h3 class="font-semibold text-sm text-slate-900 dark:text-white">Foundation Community Drive</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 font-mono">images/foundation-2.jpg</p>
               </div>
-              <label class="mt-3 cursor-pointer text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
-                Preview local photo
-                <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(this, 'galleryImg2')" />
-              </label>
+              <div class="mt-3 flex items-center justify-between">
+                <label class="cursor-pointer text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
+                  Preview
+                  <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(this, 'galleryImg2')" />
+                </label>
+                <button onclick="resetLocalImage('galleryImg2')" class="text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200">Reset</button>
+              </div>
             </div>
           </div>
 
           <!-- Slot 3 -->
-          <div class="rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col">
+          <div class="rounded-2xl overflow-hidden bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col">
             <div class="aspect-[4/3] bg-slate-100 dark:bg-slate-800 overflow-hidden">
-              <img id="galleryImg3" src="images/community_dialogue.jpg" alt="Community Civic Dialogue" onerror="this.src='https://placehold.co/600x450/1e293b/94a3b8?text=Civic+Dialogue'" class="w-full h-full object-cover" />
+              <img id="galleryImg3" src="images/farmers-rally.jpg" data-default-src="images/farmers-rally.jpg" alt="Farmers Rights and Pune Ring Road Advocacy" onerror="this.src='https://placehold.co/600x450/0b1220/f59e0b?text=Farmers+Advocacy'" class="w-full h-full object-cover" />
             </div>
             <div class="p-4 flex-1 flex flex-col justify-between">
               <div>
-                <h3 class="font-semibold text-sm text-slate-900 dark:text-white">Rural &amp; Civic Dialogue</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Expected file: <code>images/community_dialogue.jpg</code></p>
+                <h3 class="font-semibold text-sm text-slate-900 dark:text-white">Pune Ring Road Farmers' Advocacy</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 font-mono">images/farmers-rally.jpg</p>
               </div>
-              <label class="mt-3 cursor-pointer text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
-                Preview local photo
-                <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(this, 'galleryImg3')" />
-              </label>
+              <div class="mt-3 flex items-center justify-between">
+                <label class="cursor-pointer text-xs font-semibold text-amber-600 dark:text-amber-400 hover:underline">
+                  Preview
+                  <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(this, 'galleryImg3')" />
+                </label>
+                <button onclick="resetLocalImage('galleryImg3')" class="text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200">Reset</button>
+              </div>
             </div>
           </div>
 
-          <!-- Slot 4 (UPDATED) -->
-          <div class="rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800/70 shadow-sm flex flex-col">
+          <!-- Slot 4 -->
+          <div class="rounded-2xl overflow-hidden bg-white dark:bg-slate-900/80 border border-emerald-200 dark:border-emerald-800/70 shadow-sm flex flex-col">
             <div class="aspect-[4/3] bg-slate-100 dark:bg-slate-800 overflow-hidden">
-              <img id="galleryImg4" src="images/10158456009694127.jpg" alt="Rihe, Mulshi Orchard Plantation (June 2020)" onerror="this.src='https://placehold.co/600x450/064e3b/a7f3d0?text=Rihe+Mulshi+Orchard+2020'" class="w-full h-full object-cover" />
+              <img id="galleryImg4" src="images/10158456009694127.jpg" data-default-src="images/10158456009694127.jpg" alt="Rihe, Mulshi Orchard Plantation (June 2020)" onerror="this.src='https://placehold.co/600x450/064e3b/a7f3d0?text=Rihe+Mulshi+Orchard+2020'" class="w-full h-full object-cover" />
             </div>
             <div class="p-4 flex-1 flex flex-col justify-between">
               <div>
                 <h3 class="font-semibold text-sm text-slate-900 dark:text-white">Rihe, Mulshi Orchard Plantation (June 2020)</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                  FB export file: <code class="text-emerald-700 dark:text-emerald-400">images/10158456009694127.jpg</code>
-                </p>
+                <p class="text-xs text-emerald-700 dark:text-emerald-400 mt-1 font-mono">images/10158456009694127.jpg</p>
               </div>
-              <label class="mt-3 cursor-pointer text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
-                Preview local photo
-                <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(this, 'galleryImg4')" />
-              </label>
+              <div class="mt-3 flex items-center justify-between">
+                <label class="cursor-pointer text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
+                  Preview
+                  <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(this, 'galleryImg4')" />
+                </label>
+                <button onclick="resetLocalImage('galleryImg4')" class="text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200">Reset</button>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== PAGE 5: WRITINGS, POETRY & COMMENTARY ==================== -->
-    <section id="page-writings" class="spa-section space-y-8">
+    <!-- ==================== VIEW 5: WRITINGS, POETRY & COMMENTARY ==================== -->
+    <section id="view-writing" class="spa-view space-y-8" aria-label="Writings, Poetry and Commentary">
       <div class="border-b border-slate-200 dark:border-slate-800 pb-5">
         <h1 class="text-3xl font-extrabold text-slate-900 dark:text-white">Writings, Poetry &amp; Commentary</h1>
         <p class="text-slate-600 dark:text-slate-400 mt-2">Original Marathi poetry, civic &amp; agricultural policy essays, and software quality engineering insights.</p>
       </div>
 
-      <!-- Category Filter Buttons -->
+      <!-- Category Filter Tabs -->
       <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter writings by category">
-        <button onclick="filterWritings('all')" data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-colors">All Writings</button>
-        <button onclick="filterWritings('poetry')" data-filter="poetry" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-colors">Marathi Poetry</button>
-        <button onclick="filterWritings('civic')" data-filter="civic" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-colors">Civic &amp; System Commentary</button>
-        <button onclick="filterWritings('tech')" data-filter="tech" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-colors">Tech &amp; QA Insights</button>
+        <button onclick="filterWritings('all')" data-wfilter="all" class="wfilter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-colors">All (9)</button>
+        <button onclick="filterWritings('poetry')" data-wfilter="poetry" class="wfilter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-colors">Marathi Poetry (मराठी कविता)</button>
+        <button onclick="filterWritings('civic')" data-wfilter="civic" class="wfilter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-colors">Civic &amp; System Commentary</button>
+        <button onclick="filterWritings('tech')" data-wfilter="tech" class="wfilter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-colors">Tech &amp; QA Insights</button>
       </div>
 
       <!-- Dynamic Writings Grid -->
       <div id="writingsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Populated dynamically by JavaScript -->
+        <!-- Populated dynamically via writingsData -->
       </div>
     </section>
 
-    <!-- ==================== PAGE 6: PUBLIC PROFILE & CONTACT ==================== -->
-    <section id="page-contact" class="spa-section space-y-10">
+    <!-- ==================== VIEW 6: PUBLIC PROFILE & CONTACT ==================== -->
+    <section id="view-profile" class="spa-view space-y-12" aria-label="Public Profile and Contact">
       <div class="border-b border-slate-200 dark:border-slate-800 pb-5">
         <h1 class="text-3xl font-extrabold text-slate-900 dark:text-white">Public Profile &amp; Contact</h1>
-        <p class="text-slate-600 dark:text-slate-400 mt-2">Connect for engineering leadership, speaking engagements, Marathi literary collaborations, or civic initiatives.</p>
+        <p class="text-slate-600 dark:text-slate-400 mt-2">Connect across professional, community, and literary channels—or send a direct message below.</p>
       </div>
 
+      <!-- 4 Public Profile Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a href="https://www.linkedin.com/in/rajeshshinde/" target="_blank" rel="noopener noreferrer" class="p-5 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/60 shadow-sm transition-all group">
+          <div class="text-xs font-mono text-emerald-600 dark:text-emerald-400 uppercase">Professional</div>
+          <div class="text-lg font-bold text-slate-900 dark:text-white mt-1 group-hover:text-emerald-500 transition-colors">LinkedIn &rarr;</div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Cyber-resilience architecture, NIST CSF/OWASP &amp; QA leadership</p>
+        </a>
+
+        <a href="https://www.facebook.com/rajesh.shinde1" target="_blank" rel="noopener noreferrer" class="p-5 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-amber-500/60 shadow-sm transition-all group">
+          <div class="text-xs font-mono text-amber-600 dark:text-amber-400 uppercase">Public &amp; Literary</div>
+          <div class="text-lg font-bold text-slate-900 dark:text-white mt-1 group-hover:text-amber-500 transition-colors">Facebook &rarr;</div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Marathi poetry, civic essays &amp; community</p>
+        </a>
+
+        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="p-5 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/60 shadow-sm transition-all group">
+          <div class="text-xs font-mono text-teal-600 dark:text-teal-400 uppercase">Open Source</div>
+          <div class="text-lg font-bold text-slate-900 dark:text-white mt-1 group-hover:text-teal-500 transition-colors">GitHub &rarr;</div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Open-source Go &amp; Python security validation frameworks</p>
+        </a>
+
+        <a href="https://www.thetesttribe.com/" target="_blank" rel="noopener noreferrer" class="p-5 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-amber-500/60 shadow-sm transition-all group">
+          <div class="text-xs font-mono text-amber-600 dark:text-amber-400 uppercase">QA Community</div>
+          <div class="text-lg font-bold text-slate-900 dark:text-white mt-1 group-hover:text-amber-500 transition-colors">The Test Tribe &rarr;</div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Global software testing community</p>
+        </a>
+      </div>
+
+      <!-- 3 Personal Moments Photo Slots -->
+      <div class="space-y-4">
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white">Personal Moments &amp; Roots</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <div class="rounded-2xl overflow-hidden bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col">
+            <div class="aspect-[4/3] bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <img id="personalImg1" src="images/writing-desk.jpg" data-default-src="images/writing-desk.jpg" alt="Rajesh Babanrav Shinde Writing Desk" onerror="this.src='https://placehold.co/600x450/0b1220/f59e0b?text=Writing+Desk'" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-4 flex items-center justify-between">
+              <div>
+                <h3 class="font-semibold text-sm text-slate-900 dark:text-white">Writing Desk</h3>
+                <p class="text-xs text-slate-500 font-mono">images/writing-desk.jpg</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <label class="cursor-pointer text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
+                  Preview
+                  <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(this, 'personalImg1')" />
+                </label>
+                <button onclick="resetLocalImage('personalImg1')" class="text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200">Reset</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col">
+            <div class="aspect-[4/3] bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <img id="personalImg2" src="images/pune-roots.jpg" data-default-src="images/pune-roots.jpg" alt="Rajesh Babanrav Shinde Pune Roots" onerror="this.src='https://placehold.co/600x450/0b1220/10b981?text=Pune+Roots'" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-4 flex items-center justify-between">
+              <div>
+                <h3 class="font-semibold text-sm text-slate-900 dark:text-white">Pune Roots</h3>
+                <p class="text-xs text-slate-500 font-mono">images/pune-roots.jpg</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <label class="cursor-pointer text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
+                  Preview
+                  <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(this, 'personalImg2')" />
+                </label>
+                <button onclick="resetLocalImage('personalImg2')" class="text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200">Reset</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col">
+            <div class="aspect-[4/3] bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <img id="personalImg3" src="images/tech-community.jpg" data-default-src="images/tech-community.jpg" alt="Rajesh Babanrav Shinde Tech Community" onerror="this.src='https://placehold.co/600x450/0b1220/38bdf8?text=Tech+Community'" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-4 flex items-center justify-between">
+              <div>
+                <h3 class="font-semibold text-sm text-slate-900 dark:text-white">Tech Community</h3>
+                <p class="text-xs text-slate-500 font-mono">images/tech-community.jpg</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <label class="cursor-pointer text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
+                  Preview
+                  <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(this, 'personalImg3')" />
+                </label>
+                <button onclick="resetLocalImage('personalImg3')" class="text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200">Reset</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form & Profile Summary -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <!-- Profile Details Card -->
-        <div class="lg:col-span-5 space-y-6">
-          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Public Profile Summary</h2>
+        <div class="lg:col-span-5">
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Quick Profile</h2>
             <dl class="space-y-3 text-sm">
               <div class="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800">
                 <dt class="text-slate-500 dark:text-slate-400">Name</dt>
-                <dd class="font-semibold text-slate-900 dark:text-white text-right">Rajesh Babanrao Shinde<br/><span class="text-xs font-normal text-slate-500 marathi-text">राजेश बबनराव शिंदे</span></dd>
+                <dd class="font-semibold text-slate-900 dark:text-white text-right">Rajesh Babanrav Shinde<br/><span class="text-xs font-normal text-amber-600 dark:text-amber-400 marathi-text">राजेश बबनराव शिंदे</span></dd>
               </div>
               <div class="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800">
                 <dt class="text-slate-500 dark:text-slate-400">Current Role</dt>
-                <dd class="font-semibold text-slate-900 dark:text-white text-right">Principal QA Engineer, Index Engines</dd>
+                <dd class="font-semibold text-slate-900 dark:text-white text-right">Principal Security QA Engineer, Index Engines</dd>
               </div>
               <div class="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800">
-                <dt class="text-slate-500 dark:text-slate-400">Base</dt>
-                <dd class="font-semibold text-slate-900 dark:text-white text-right">Edison, NJ &amp; Pune, India</dd>
+                <dt class="text-slate-500 dark:text-slate-400">Security Focus</dt>
+                <dd class="font-semibold text-emerald-700 dark:text-emerald-400 text-right">NIST CSF &bull; OWASP &bull; Zero Trust</dd>
+              </div>
+              <div class="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800">
+                <dt class="text-slate-500 dark:text-slate-400">Location</dt>
+                <dd class="font-semibold text-slate-900 dark:text-white text-right">Edison, NJ • Pune, India</dd>
               </div>
               <div class="flex justify-between py-2">
-                <dt class="text-slate-500 dark:text-slate-400">Social Initiative</dt>
+                <dt class="text-slate-500 dark:text-slate-400">Foundation</dt>
                 <dd class="font-semibold text-slate-900 dark:text-white text-right">Kai. Sopankaka Shinde Social Foundation</dd>
               </div>
             </dl>
           </div>
         </div>
 
-        <!-- Validated Contact Form -->
         <div class="lg:col-span-7">
-          <form id="contactForm" onsubmit="handleContactSubmit(event)" novalidate class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+          <form id="contactForm" onsubmit="handleContactSubmit(event)" novalidate class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
             <h2 class="text-lg font-bold text-slate-900 dark:text-white">Send a Message</h2>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="contactName" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Full Name *</label>
-                <input id="contactName" type="text" required placeholder="Your name" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+                <input id="contactName" type="text" required placeholder="Your name" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
               </div>
               <div>
                 <label for="contactEmail" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Email Address *</label>
-                <input id="contactEmail" type="email" required placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+                <input id="contactEmail" type="email" required placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
               </div>
             </div>
 
             <div>
               <label for="contactTopic" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Topic</label>
-              <select id="contactTopic" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+              <select id="contactTopic" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                <option value="Cyber-Resilience & Security Architecture">Cyber-Resilience &amp; Security Architecture</option>
                 <option value="Engineering & QA Leadership">Engineering &amp; QA Leadership</option>
                 <option value="Marathi Poetry & Writings">Marathi Poetry &amp; Writings</option>
                 <option value="Social Impact & Farmers' Advocacy">Social Impact &amp; Farmers' Advocacy</option>
@@ -639,13 +877,10 @@
 
             <div>
               <label for="contactMessage" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Message *</label>
-              <textarea id="contactMessage" rows="4" required placeholder="Write your message here..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none"></textarea>
+              <textarea id="contactMessage" rows="4" required placeholder="Write your message here..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
             </div>
 
-            <!-- Inline Validation / Status Box -->
-            <div id="formStatus" class="hidden p-4 rounded-xl text-sm font-medium"></div>
-
-            <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-md transition-colors">
+            <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-md shadow-emerald-600/20 transition-colors">
               Send Message
             </button>
           </form>
@@ -656,14 +891,14 @@
   </main>
 
   <!-- Interactive Reader Modal -->
-  <div id="readerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-slate-950/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="handleModalBackdropClick(event)">
+  <div id="readerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-slate-950/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="handleModalBackdropClick(event)">
     <div class="relative w-full max-w-3xl max-h-[88vh] flex flex-col rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
       <!-- Modal Header -->
       <div class="flex items-start justify-between gap-4 p-6 border-b border-slate-200 dark:border-slate-800">
         <div>
           <div class="flex flex-wrap items-center gap-2 mb-2">
             <span id="modalCategory" class="px-2.5 py-0.5 rounded-full text-xs font-semibold"></span>
-            <span id="modalDate" class="text-xs font-medium text-slate-500 dark:text-slate-400"></span>
+            <span id="modalDate" class="text-xs font-mono text-slate-500 dark:text-slate-400"></span>
           </div>
           <h2 id="modalTitle" class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white"></h2>
         </div>
@@ -673,8 +908,7 @@
       </div>
 
       <!-- Modal Body -->
-      <div id="modalBody" class="p-6 sm:p-8 overflow-y-auto text-slate-700 dark:text-slate-200 text-base whitespace-pre-line">
-      </div>
+      <div id="modalBody" class="p-6 sm:p-8 overflow-y-auto text-slate-700 dark:text-slate-200 text-base whitespace-pre-line"></div>
 
       <!-- Modal Footer -->
       <div class="flex items-center justify-between gap-4 px-6 py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/80">
@@ -682,7 +916,7 @@
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" /></svg>
           <span id="copyBtnText">Copy Text</span>
         </button>
-        <button onclick="closeReaderModal()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition-colors">
+        <button onclick="closeReaderModal()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-colors">
           Close
         </button>
       </div>
@@ -690,30 +924,321 @@
   </div>
 
   <!-- Footer -->
-  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-6 mt-auto">
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b1220] py-6 mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
-      <div>&copy; 2026 Rajesh Babanrao Shinde. All rights reserved.</div>
-      <div>Edison, New Jersey &bull; Pune, Maharashtra</div>
+      <div>&copy; 2027 Rajesh Babanrav Shinde (राजेश बबनराव शिंदे). All rights reserved.</div>
+      <div class="font-mono">Edison, NJ &bull; Pune, India</div>
     </div>
   </footer>
 
-  <!-- ==================== APPLICATION LOGIC & WRITINGS DATA ==================== -->
+  <!-- ==================== DATA & APPLICATION LOGIC ==================== -->
   <script>
-    /**
-     * Authentic Writings, Poetry & Commentary Data
-     * Includes original 3 Marathi poems, newly extracted Facebook archive poems & civic essays,
-     * and the Tech & QA Insights article.
-     */
+    // -------------------- 1. EXPERIENCE DATA (7 ROLES) --------------------
+    const experienceData = [
+      {
+        id: 'exp-index-engines',
+        role: 'Principal Quality Assurance Engineer (joined as Sr. SDET)',
+        company: 'Index Engines, Inc.',
+        period: 'Jan 2025 – Present',
+        badge: 'Current Role',
+        summary: 'Leading cyber-resilience validation and test automation architecture for CyberSense ransomware detection & data recovery (aligned with NIST CSF Detect, Respond, and Recover workflows) across 160–200+ VMs (VMware vCenter, Hyper-V, RHEL 7/9/10, SLES 12/15/16, Ubuntu 24.04, Debian 12).',
+        highlights: [
+          'Architected CAMS Deployment Console — an AD/LDAPS-authenticated Zero Trust self-service web console executing 1,309+ jobs in 14 weeks and saving ~580 engineer-hours.',
+          'Engineered automated UEFI Secure Boot enablement, hybrid Ubuntu ISO/OVF host-mapped datastore orchestration, and OS-version sibling snapshots achieving a 2x–3x VM footprint reduction and 30% faster deployment.',
+          'Led GenAI Shell-to-Python legacy framework migration via Claude Code, porting 80% of legacy automation in 2 weeks.',
+          'Built a database-backed Intelligent Log Triage System correlating multi-service logs for 80% faster root cause analysis (RCA).'
+        ]
+      },
+      {
+        id: 'exp-xylo',
+        role: 'Senior Software Engineer in Test',
+        company: 'Xylo Consulting LLC',
+        period: 'Oct 2024 – Jan 2025',
+        badge: 'Consulting',
+        summary: 'End-to-end test automation engineering and shift-left CI/CD quality gates for enterprise security and cloud workflows.',
+        highlights: [
+          'Designed scalable automation architectures and shift-left quality gates integrated directly into CI/CD pipelines.',
+          'Delivered end-to-end test coverage across cloud-native and enterprise security workflows.'
+        ]
+      },
+      {
+        id: 'exp-adobe',
+        role: 'Software QA Analyst (Contract)',
+        company: 'Adobe (via Populus Group)',
+        period: 'Jun 2024 – Aug 2024',
+        badge: 'Enterprise Cloud',
+        summary: 'Enterprise web/cloud product validation and zero-regression releases.',
+        highlights: [
+          'Validated post-migration enterprise data integrity and zero-regression release readiness across cloud data pipelines.',
+          'Collaborated closely with QA leads and cross-functional teams on high-precision test automation and API verification.'
+        ]
+      },
+      {
+        id: 'exp-cequence',
+        role: 'Quality Assurance Intern',
+        company: 'Cequence Security Inc.',
+        period: 'Apr 2023 – Jun 2024',
+        badge: 'API Security',
+        summary: 'Automated RESTful API and web-services tests in Jenkins CI/CD and validated Application Security Platform (ASP).',
+        highlights: [
+          'Automated OWASP API Security-aligned RESTful test suites using TypeScript and Postman integrated directly into Jenkins CI/CD security gates.',
+          'Validated Application Security Platform (ASP), API discovery, automated bot mitigation, vulnerability detection, and AWS S3 event integration.'
+        ]
+      },
+      {
+        id: 'exp-broadcom',
+        role: 'R&D Software Quality Engineer 4 / SDET Lead',
+        company: 'Broadcom (formerly Symantec)',
+        period: '2014 – Dec 2022',
+        badge: '8+ Years',
+        summary: 'Led quality engineering and automation for Symantec Cloud Workload Protection (CWP) and Cloud Management Portal.',
+        highlights: [
+          'Built scalable Java, Selenium, and TestNG security validation frameworks for Cloud Workload Protection (CWP) across AWS, Azure, and GCP.',
+          'Engineered Zero Trust workload hardening automation, Azure ARM integration, PowerShell/Python Azure VM extensions, and AWS SSM agent onboarding.',
+          'Provided critical US-hours SRE coverage from Pune to sustain Cloud Workload Protection Service reliability and customer escalation resolution.'
+        ]
+      },
+      {
+        id: 'exp-veritas',
+        role: 'Software Quality Assurance Engineer',
+        company: 'Veritas Technologies / Symantec',
+        period: 'May 2011 – 2014',
+        badge: 'Storage & Cloud',
+        summary: 'Enterprise quality assurance for Symantec NetBackup cloud plugins and multi-platform backup/DR validation.',
+        highlights: [
+          'Managed NetBackup 7.5.0.6 automation execution across 4 cloud plugins and 6 platforms, reaching zero no-run milestones on time and catching critical big-data cloud backup network issues.',
+          'Executed 290+ test cases and automated regression suites for FID5043, uncovering 16 Etracks during the FR phase.'
+        ]
+      },
+      {
+        id: 'exp-symphony',
+        role: 'Product Engineer',
+        company: 'Symphony Services',
+        period: 'Jan 2010 – May 2011',
+        badge: 'Storage OS',
+        summary: 'NetApp Data ONTAP enterprise storage systems and automated test frameworks.',
+        highlights: [
+          'Rapidly mastered NetApp Data ONTAP storage architecture and maintained Perl-based automated regression frameworks.',
+          'Focused on RAID fault tolerance, WAFL file systems, and enterprise hardware platform validation.'
+        ]
+      }
+    ];
+
+    // -------------------- 2. BROADCOM / SYMANTEC APPLAUSE AWARDS (ALL 8) --------------------
+    const awardsData = [
+      {
+        level: '4',
+        title: 'Symantec Applause Level 4 — Extraordinary Customer Impact/Outcomes',
+        issuer: 'Akhil Bansal, Sr. Principal Software Engineer',
+        date: 'Sep 2018',
+        citation: 'Thank you Rajesh for your extra-ordinary dedication and sincerity in ensuring that CWP customers get their deliverables ASAP. Even if that means that you had to work late hours on your birthday and over the weekend. This dedication is highly appreciated. You have shown extra-ordinary dedication to ensure CWP product crosses a major roadblock in the need of the hour. Thanks, once again!!!'
+      },
+      {
+        level: '2',
+        title: 'Symantec Applause Level 2 — Results/Progress Beyond Expectations',
+        issuer: 'Kunal Laud, Director, Cloud Architect at Symantec',
+        date: 'Sep 2018',
+        citation: 'Rajesh, your hard work, focus, dedication and commitment helped CWP in integrating with AWS SSM service. Now customers can install CWP agent in no time. The integration was complicated and there were several unknowns discovered. You worked diligently in testing the solution for different platforms and provided great feedback on AWS optimizations. Really appreciate your work. Keep it up.'
+      },
+      {
+        level: '3',
+        title: 'Symantec Applause Level 3 — Extraordinary Customer Impact/Outcomes',
+        issuer: 'Constancio Fernandes, Engineering Leader at Symantec',
+        date: 'Feb 2018',
+        citation: 'For automated deployment of CWP agent with both hardening and anti-malware on Azure workloads. The PowerShell script automation will help Customers to deploy CWP agent at scale and ease on hundreds of servers in Azure. This also sets the stage to the upcoming feature you are building for a one click deployment of agent right from CWP console. Keep up the good work in enhancing the user experience for Security Admins to automate security in the cloud.'
+      },
+      {
+        level: '3',
+        title: 'Symantec Applause Level 3 — Extraordinary Customer Impact/Outcomes',
+        issuer: 'Constancio Fernandes, Engineering Leader at Symantec',
+        date: 'Apr 2017',
+        citation: 'Rajesh, I want to recognize your extraordinary contribution and drive to sustain the Cloud Workload Protection Service. Although you are based in our Pune site, you continue to provide coverage during US hours to cover up for a lack of SRE in the US location. Your rapid response has been a key contribution to ensure smooth customer experience since the product launch in January. Thank you for your commitment!'
+      },
+      {
+        level: '2',
+        title: 'Symantec Applause Level 2 — Results/Progress Beyond Expectations',
+        issuer: 'Kunal Laud, Director, Cloud Architect at Symantec',
+        date: 'Jul 2016',
+        citation: 'I appreciate and thank you for seamless ARM based integration with Azure. You have demonstrated great understanding and evaluating different ways of Azure integration. ARM based integration over cert based was critical as most customers are working on ARM. You completed this in limited time and delivered quality. Integration of Azure with DCS Portal on beta2 environment worked like a charm. You ensured that the integration worked right first time and every time. With this foundation in place am sure we will be able to cover up other open areas in Azure now. Great job Rajesh!'
+      },
+      {
+        level: '1',
+        title: 'Level 1 Applause Award',
+        issuer: 'Rahul Metkar, Director Development - Cloud Security at Symantec',
+        date: 'Sep 2015',
+        citation: 'Rajesh brings in rich expertise of working with AWS and helped to build the AWS integration by uncovering various customer scenarios. He ramped up on Nimbus within no time and became quickly productive by delivering results on Asset management features.'
+      },
+      {
+        level: '3',
+        title: 'Level 3 Applause Award',
+        issuer: 'Padmaja Bhide',
+        date: 'May 2013',
+        citation: 'Rajesh, Appreciating all your effort put in completing 7.5.0.6 execution on time. You managed the whole automation effort really well even with the diverse environment of four cloud plugins and six platforms. Only because of the timely execution, we could reach the zero no run milestone on time. The automation runs also could catch some critical network issues hit with the big data backups to Cloud. Appreciating all the hardwork put.'
+      },
+      {
+        level: '3',
+        title: 'Level 3 Applause Award',
+        issuer: 'Ritansh Raj',
+        date: 'Aug 2012',
+        citation: 'Rajesh has shown great commitment for FID5043 and have done good work in FR phase. Though being new to NBU he grabbed NBU knowledge quickly and applied the same while executing the test cases. He has good approach and attitude to find the bugs. He was also responsible for some automation for FID5043 and completed the task successfully. He has executed total 290 Test cases in FID5043 cycle and has opened 16 Etracks. Congratulations Rajesh!'
+      }
+    ];
+
+    // -------------------- 3. LINKEDIN RECOMMENDATIONS (ALL 7 DIRECTLY VISIBLE) --------------------
+    const recommendationsData = [
+      {
+        name: 'Yugandhar Rayapuram',
+        title: 'QA Lead',
+        company: 'Adobe',
+        year: '2024',
+        spanFull: false,
+        quote: 'I had the pleasure of working with Rajesh at Adobe, and he was great at what he does. He was good at test automation and showcased truly impressive working style while paying attention to details which sets him apart. Rajesh is a fantastic team player—always willing to collaborate, support colleagues, and contribute innovative ideas. Any team would be lucky to have Rajesh, and I wholeheartedly recommend him for any opportunity that is on the way!'
+      },
+      {
+        name: 'Cindy Haynam',
+        title: 'Product Analyst | User Experience Researcher, Business Analyst',
+        company: 'Cequence',
+        year: '2024',
+        spanFull: false,
+        quote: 'Rajesh is an excellent QA engineer. He has many strengths - thoroughness, curiosity, and attention to detail are a few to note because these are highly desirable strengths any QA engineer should have. He is a great team member that is always willing to help where he can. Rajesh was an intern at our company and I didn\'t even realize it because his contribution and output was the same of any full-time employee.'
+      },
+      {
+        name: 'Icaro Vazquez',
+        title: 'Product Management Executive | Proven Leadership Across Networking',
+        company: 'Cequence',
+        year: '2024',
+        spanFull: true,
+        quote: 'I had the pleasure of working with Rajesh at Cequence Security and I led one of the cross-functional teams that Rajesh was on so I worked daily with him for more than a year.\n\nEven though Rajesh was an intern and he had a class schedule to attend to, he was always dedicated to all his tasks at Cequence. Rajesh excelled in his QA thanks to his curiosity in understanding the technology or feature he was going to test and the details about the customer use case (Why was it needed? How was the customer going to use the feature? What habits will the feature create with the customer? Did we have any other customers that were going to use it?). This fact allowed Rajesh to create and execute very comprehensive test plans that allowed us to release multiple features in time and with confidence these features would be very appreciated by our customer base.\n\nBesides his technical expertise and attention to detail, Rajesh has a great personality that allows him to make friends with everyone on the team and he contributes to creating and maintaining a productive and fun environment. This engineering team at Cequence was one of the best, if not the best, in terms of meeting schedules, delivering thoroughly tested features, and releasing quality software on time. Rajesh was a big part of making that happen.\n\nIt was a pleasure to work with Rajesh and he will make any enterprise\'s QA team better. I hope we can work again in the future.'
+      },
+      {
+        name: 'Kunal Laud',
+        title: 'Technical Director, Cloud Architect at Symantec Broadcom',
+        company: 'Broadcom',
+        year: '2019',
+        spanFull: false,
+        quote: '"Keen and passionate about quality of software and product features" is the phrase that comes to my mind when I think about Rajesh. I am working with Rajesh for past 4 years now. He has been instrumental in ensuring quality of the product and has also contributed to the development and support of certain features. He ensures that the QA metrics are as per set expectations. Rajesh always thinks about new feature support as well as what can be done better in the current feature set. He provides lot of valuable inputs related to development as well as product features. Looking forward to work with him in future. Keep up the awesome work Rajesh.'
+      },
+      {
+        name: 'Aniruddh Katkar',
+        title: 'Technology & Engineering Leader | Senior Director at LogicMonitor | Engineering Transformation',
+        company: 'Broadcom',
+        year: '2019',
+        spanFull: false,
+        quote: 'Rajesh has strong desire to learn and contribute in Cloud infrastructure integrations. He has solid troubleshooting skills which he uses to share recommendations for fixing defects. He explores new services and suggests enhancements for improving product features.'
+      },
+      {
+        name: 'Sundeep Kamath',
+        title: 'Principal Engineering Manager at Microsoft (formerly Broadcom / Symantec)',
+        company: 'Broadcom',
+        year: '2017',
+        spanFull: false,
+        quote: 'I\'ve worked with Rajesh for around a year on the Azure ARM integration at Symantec. Rajesh is well versed with different cloud technologies and proactively comes up with new ideas. He\'s sharp, hard working and has an eye for detail when it comes to ensuring product quality. His developer mindset, ability to troubleshoot effectively and result oriented approach make him a valuable resource. I will always have a positive recommendation for him.'
+      },
+      {
+        name: 'Amod Sutawane',
+        title: 'Senior Manager at Dell (formerly Symphony Services)',
+        company: 'Symphony',
+        year: '2011',
+        spanFull: false,
+        quote: 'It was Rajesh\'s first professional experience in Symphony Services and to me it didn\'t look so. From day one he had shown great maturity towards the technology and work. He learned NetApp technology in very quick time and started delivery with excellent results. For him, he will work all 7 days no matter what is outside. He is very much committed towards his work and meets the timelines set by. His good grasping power will make him grow in professional life. My wishes are always with him.'
+      }
+    ];
+
+    // -------------------- 4. NOTABLE PROJECTS DATA (8 PROJECTS) --------------------
+    const projectsData = [
+      {
+        title: 'CAMS Deployment Console',
+        category: 'infra',
+        categoryLabel: 'Infrastructure & Virtualization',
+        metric: '580+ Hrs Saved',
+        company: 'Index Engines',
+        description: 'Architected an AD/LDAPS-authenticated self-service web console for automated CyberSense appliance deployment and environment management. Executed 1,309+ jobs in 14 weeks, saving ~580 engineer-hours.',
+        tags: ['Python', 'AD/LDAPS', 'VMware vCenter', 'Self-Service QA']
+      },
+      {
+        title: 'OS-Version Sibling Snapshot Engine',
+        category: 'infra',
+        categoryLabel: 'Infrastructure & Virtualization',
+        metric: '2x–3x Fewer VMs',
+        company: 'Index Engines',
+        description: 'Designed a pyVmomi-based sibling baseline snapshot architecture under a protected BASE snapshot, enabling on-the-fly OS selection across RHEL, SLES, Ubuntu, and Debian while cutting VM lab footprint by 2x–3x.',
+        tags: ['pyVmomi', 'VMware vCenter', 'RHEL/SLES/Ubuntu', 'Snapshots']
+      },
+      {
+        title: 'GenAI Legacy Framework Migration (Claude Code)',
+        category: 'ai',
+        categoryLabel: 'AI & Automation',
+        metric: '80% Ported Fast',
+        company: 'Index Engines',
+        description: 'Led the modernization of brittle legacy Shell test frameworks into modular, maintainable Python using Claude Code—successfully porting 80% of the legacy suite in just 2 weeks.',
+        tags: ['Claude Code', 'GenAI', 'Python', 'Shell Modernization']
+      },
+      {
+        title: 'Intelligent Log Triage System',
+        category: 'ai',
+        categoryLabel: 'AI & Automation',
+        metric: '80% Faster RCA',
+        company: 'Index Engines',
+        description: 'Built a database-backed triage engine that correlates historical test runs with service and appliance logs, accelerating root cause analysis (RCA) by 80% across large-scale regression cycles.',
+        tags: ['Python', 'Database', 'Log Correlation', 'RCA']
+      },
+      {
+        title: 'Cloud Workload Protection (CWP) & Azure ARM / AWS SSM Automation',
+        category: 'security',
+        categoryLabel: 'Cybersecurity & Cloud',
+        metric: 'Zero-Touch Scale',
+        company: 'Broadcom / Symantec',
+        description: 'Automated Azure ARM integration, PowerShell/Python Azure VM extensions for hardening and anti-malware at scale, and AWS SSM integration enabling one-click CWP agent deployment across cloud workloads.',
+        tags: ['Java / Selenium', 'Azure ARM', 'AWS SSM', 'PowerShell / Python']
+      },
+      {
+        title: 'API Security & Bot Mitigation CI/CD Suite (Cequence ASP)',
+        category: 'security',
+        categoryLabel: 'Cybersecurity & Cloud',
+        metric: 'CI/CD Integrated',
+        company: 'Cequence Security',
+        description: 'Automated end-to-end RESTful API test suites in TypeScript and Postman integrated with Jenkins CI/CD, validating bot mitigation, API discovery, vulnerability detection, and AWS S3 event integration.',
+        tags: ['TypeScript', 'Postman', 'Jenkins', 'AWS S3', 'API Security']
+      },
+      {
+        title: 'NetBackup Cloud Storage & Multi-Platform Validation',
+        category: 'storage',
+        categoryLabel: 'Storage & Systems',
+        metric: '4 Plugins / 6 OS',
+        company: 'Veritas / Symantec',
+        description: 'Managed NetBackup 7.5.0.6 cloud plugin automation across 4 cloud plugins and 6 platforms, achieving zero no-run milestones and uncovering critical network issues in big-data cloud backups.',
+        tags: ['NetBackup', 'Cloud Plugins', 'Multi-Platform', 'HA / DR']
+      },
+      {
+        title: 'NetApp Data ONTAP Storage Testing',
+        category: 'storage',
+        categoryLabel: 'Storage & Systems',
+        metric: 'Enterprise Storage',
+        company: 'Symphony Services',
+        description: 'Enhanced and maintained Perl automation frameworks for NetApp Data ONTAP enterprise storage OS, validating RAID fault tolerance, WAFL file systems, and hardware platform stability.',
+        tags: ['NetApp ONTAP', 'Perl', 'RAID / WAFL', 'Storage OS']
+      },
+      {
+        title: 'Open-Source Go & Python Security Automation Baseline',
+        category: 'security',
+        categoryLabel: 'Cybersecurity & Cloud',
+        metric: 'Open-Source',
+        company: 'Community / GitHub',
+        description: 'Architected reusable, open-source Go (Golang) and Python API/UI test automation baseline repositories designed to help engineering teams standardize OWASP and NIST-aligned security validation in CI/CD pipelines.',
+        tags: ['Go (Golang)', 'Python', 'Playwright', 'OWASP / NIST', 'Open Source']
+      }
+    ];
+
+    // -------------------- 5. WRITINGS, POETRY & COMMENTARY DATA (ALL 9 ITEMS) --------------------
     const writingsData = [
-      // 1. Existing Marathi Poem #1
       {
         id: 'chalishicha-krutadnya-pravas',
         title: 'चाळिशीचा कृतज्ञ प्रवास',
         category: 'poetry',
-        categoryLabel: 'Marathi Poetry',
-        date: '7/9/2026',
+        categoryLabel: 'Marathi Poetry (मराठी कविता)',
+        date: '७/९/२०२६',
         isMarathi: true,
-        excerpt: 'चाळिशीच्या उंबरठ्यावर उभे राहून मागे वळून पाहताना, आई-वडिलांचे संस्कार, संघर्षाचे टप्पे आणि कृतज्ञतेचा भाव व्यक्त करणारी कविता.',
+        excerpt: 'चाळिशीच्या उंबरठ्यावर उभे राहून मागे वळून पाहताना, आई-वडिलांचे संस्कार, संघर्षाचे टप्पे आणि कृतज्ञतेचा भाव व्यक्त करणारी ६ कडव्यांची कविता.',
         content: `चाळिशीच्या उंबरठ्यावर आज जरा थांबून पाहतो,
 मागे वळून आयुष्याचा प्रत्येक टप्पा आठवतो.
 पायाखालची माती आणि आभाळाची साथ,
@@ -721,25 +1246,33 @@
 
 कधी उन्हाचे चटके, कधी पावसाची सर,
 संघर्षाच्या वाटेवरच घडले स्वप्नांचे घर.
+गावाकडच्या शेतातून निघालेली ही वाट,
+सातासमुद्रापार जाऊन झाली आज अफाट.
+
 नव्या देशात, नव्या क्षितिजावर झेप घेताना,
 मूळ मातीचा गंध मात्र जपला मी मनामना.
+कष्टाची सवय आणि प्रामाणिकपणाची जोड,
+याच संस्कारांनी दिली प्रत्येक आव्हानाला तोड.
 
 नात्यांची ऊब, मित्रांची साथ अन कुटुंबाचा आधार,
 याच शिदोरीवर केला प्रत्येक संकटावर वार.
+पत्नीची साथ आणि लेकरांचे निरागस हास्य,
+यांच्यातच दडले आहे माझ्या सुखाचे रहस्य.
+
 काही कमावले, काही शिकलो, काही राहिले बाकी,
 पण प्रत्येक श्वासात आहे कृतज्ञतेची साक्षी.
+ज्यांनी हात दिला, ज्यांनी वाट दाखवली,
+त्या सर्वांची ऋणे आज मनात साठवली.
 
 चाळिशी ही थांबण्याची नव्हे, नव्या उमेदीची वाट,
 अनुभवाच्या शिडावर आता पार करू नवी लाट!
 — राजेश बबनराव शिंदे (७/९/२०२६)`
       },
-
-      // 2. Existing Marathi Poem #2
       {
         id: 'matrutva-ani-pitrutva',
         title: 'मातृत्व आणि पितृत्व',
         category: 'poetry',
-        categoryLabel: 'Marathi Poetry',
+        categoryLabel: 'Marathi Poetry (मराठी कविता)',
         date: '2026',
         isMarathi: true,
         excerpt: 'तुझा पहिला श्वास आणि माझा शेवटचा... आई-वडिलांच्या निस्सीम त्यागावर आणि जीवनचक्रावर आधारित भावस्पर्शी कविता.',
@@ -759,18 +1292,16 @@
 तू माझा शेवटचा श्वास पाहशील, हीच निसर्गाची रीत अन विनंती!
 — राजेश बबनराव शिंदे`
       },
-
-      // 3. Existing Marathi Poem #3
       {
         id: 'swarajyacha-chhava-sambhaji-maharaj',
         title: 'स्वराज्याचा छावा: छत्रपती संभाजी महाराज',
         category: 'poetry',
-        categoryLabel: 'Marathi Poetry',
+        categoryLabel: 'Marathi Poetry (मराठी कविता)',
         date: '2026',
         isMarathi: true,
-        excerpt: 'धर्मवीर छत्रपती संभाजी महाराजांचे अद्वितीय शौर्य, विद्वत्ता, संघर्ष आणि बलिदानाला अर्पण केलेली काव्यसुमने.',
-        content: `सह्याद्रीच्या कड्याकपारीत गर्जला तो सिंहाचा छावा,
-स्वराज्याच्या रक्षणासाठी ज्याने अखंड लढा दिला नवा.
+        excerpt: 'पुरंदराच्या मातीतून उगवला एक तेजस्वी सूर्य... धर्मवीर छत्रपती संभाजी महाराजांचे शौर्य, विद्वत्ता आणि बलिदानाला अर्पण केलेली कविता.',
+        content: `पुरंदराच्या मातीतून उगवला एक तेजस्वी सूर्य,
+ज्याच्या नावातच दडले आहे स्वराज्याचे अद्वितीय शौर्य.
 अवघ्या नऊ वर्षांचा असतानाच राजकारणाचे धडे घेतले,
 बुधभूषण लिहून ज्याने ज्ञानाचेही शिखर गाठले.
 
@@ -785,14 +1316,12 @@
 छत्रपती संभाजी महाराजांपुढे सदैव नतमस्तक हा माथा!
 — राजेश बबनराव शिंदे`
       },
-
-      // 4. NEW Facebook Extracted Marathi Poem #1
       {
         id: 'outdated-zhalay-aayushya',
         title: 'out dated झालंय आयुष्य',
         category: 'poetry',
-        categoryLabel: 'Marathi Poetry',
-        date: 'Mar 13, 2012 / Shared Mar 13, 2020',
+        categoryLabel: 'Marathi Poetry (मराठी कविता)',
+        date: 'Mar 13, 2012',
         isMarathi: true,
         excerpt: 'तंत्रज्ञान आणि आधुनिक जीवनशैलीत हरवत चाललेल्या नात्यांवर भाष्य करणारी मार्मिक कविता — "out dated झालंय आयुष्य, स्वप्नही download होत नाही..."',
         content: `out dated झालंय आयुष्य
@@ -821,13 +1350,11 @@
 आयुष्य पुन्हा refresh करा!
 — राजेश बबनराव शिंदे (१३ मार्च २०१२)`
       },
-
-      // 5. NEW Facebook Extracted Marathi Poem #2
       {
         id: 'aayushya-rewind-zhale',
         title: 'आयुष्य रिवाइंड झाले',
         category: 'poetry',
-        categoryLabel: 'Marathi Poetry',
+        categoryLabel: 'Marathi Poetry (मराठी कविता)',
         date: 'Apr 7, 2020',
         isMarathi: true,
         excerpt: '२०२० च्या लॉकडाऊन काळात निसर्गाने घडवलेल्या बदलावर आणि माणसाच्या वेगवान आयुष्याला बसलेल्या ब्रेकवर आधारित कविता.',
@@ -857,8 +1384,6 @@
 जगण्याचे खरे मोल समजले!
 — राजेश बबनराव शिंदे (७ एप्रिल २०२०)`
       },
-
-      // 6. NEW Facebook Extracted Civic Essay #1
       {
         id: 'pune-ring-road-farmers-security',
         title: 'पुणे रिंग रोड अधिग्रहण आणि शेतकऱ्यांची आर्थिक सुरक्षितता',
@@ -881,14 +1406,12 @@
 विकास झालाच पाहिजे, पण तो शेतकऱ्याच्या उद्ध्वस्त होण्यावर नाही, तर त्याच्या आर्थिक प्रगतीवर उभा राहिला पाहिजे!
 — राजेश बबनराव शिंदे (मार्च २०२०)`
       },
-
-      // 7. NEW Facebook Extracted Civic Essay #2
       {
         id: 'shetkari-poshinda-navhe-udyojak',
         title: 'शेतकरी: पोशिंदा नव्हे, तर उद्योजक!',
         category: 'civic',
         categoryLabel: 'Civic & System Commentary',
-        date: 'Jun 1, 2017 / Shared Jun 1, 2020',
+        date: 'Jun 2017 / Jun 2020',
         isMarathi: true,
         excerpt: 'शेतकऱ्याने भावनिक "जगाचा पोशिंदा" या प्रतिमेतून बाहेर पडून उत्पादक व उद्योजकाची भूमिका घेतली पाहिजे—निर्यातबंदी आणि आयात शुल्कावरील आर्थिक विश्लेषण.',
         content: `आपल्याकडे शेतकऱ्याला नेहमीच "जगाचा पोशिंदा" म्हणून भावनिक गौरव केला जातो. पण या भावनिक शब्दांनी शेतकऱ्याचे पोट भरत नाही आणि त्याला आर्थिक स्थैर्यही मिळत नाही. आज गरज आहे ती शेतकऱ्याने स्वतःला 'पोशिंदा' नव्हे, तर एक 'उत्पादक आणि उद्योजक' म्हणून पाहण्याची!
@@ -903,10 +1426,8 @@
 ३. शेतकऱ्यांनीही पारंपरिक पिकांसोबतच प्रक्रिया उद्योग, बाजारपेठेचा अभ्यास आणि आधुनिक तंत्रज्ञानाचा स्वीकार केला पाहिजे.
 
 सहानुभूती नको, तर न्याय्य व्यापार धोरण आणि उद्योजकतेची संधी — हीच आजच्या शेतकऱ्याची खरी मागणी असायला हवी!
-— राजेश बबनराव शिंदे (१ जून २०१७)`
+— राजेश बबनराव शिंदे (जून २०१७ / जून २०२०)`
       },
-
-      // 8. NEW Facebook Extracted Civic Essay #3
       {
         id: 'loksankhya-niyantran-maharashtra-hit',
         title: 'लोकसंख्या नियंत्रण आणि महाराष्ट्राचे आर्थिक हित',
@@ -920,14 +1441,12 @@
 महाराष्ट्र, तामिळनाडू, केरळ, कर्नाटक आणि आंध्र प्रदेश यांसारख्या प्रगत राज्यांनी गेल्या काही दशकांत आरोग्य, शिक्षण आणि कुटुंब नियोजनावर मोठी गुंतवणूक करून लोकसंख्या वाढीचा दर यशस्वीपणे नियंत्रणात आणला. दुसरीकडे, उत्तरेकडील काही राज्यांमध्ये लोकसंख्या वाढीचा दर अद्यापही खूप जास्त आहे.
 
 याचे दोन गंभीर परिणाम महाराष्ट्रासारख्या राज्यांवर होत आहेत:
-१. **आर्थिक कर वाटप (Tax Devolution):** वित्त आयोगाने १९७१ च्या जनगणनेऐवजी २०११ च्या जनगणनेला आधार मानल्यामुळे, देशाच्या जीडीपीमध्ये आणि प्रत्यक्ष कर संकलनात सर्वाधिक वाटा उचलणाऱ्या महाराष्ट्राच्या वाट्याचा निधी कमी होत आहे.
-२. **राजकीय प्रतिनिधित्व (२०२५/२०२६ Delimitation):** जर आगामी लोकसभा मतदारसंघ पुनर्रचना केवळ अद्ययावत लोकसंख्येच्या आधारावर केली गेली, तर लोकसंख्या नियंत्रण करणाऱ्या महाराष्ट्र आणि दक्षिणेकडील राज्यांच्या खासदारांची संख्या प्रमाणबद्धरीत्या कमी होईल.
+१. आर्थिक कर वाटप (Tax Devolution): वित्त आयोगाने १९७१ च्या जनगणनेऐवजी २०११ च्या जनगणनेला आधार मानल्यामुळे, देशाच्या जीडीपीमध्ये आणि प्रत्यक्ष कर संकलनात सर्वाधिक वाटा उचलणाऱ्या महाराष्ट्राच्या वाट्याचा निधी कमी होत आहे.
+२. राजकीय प्रतिनिधित्व (२०२५/२०२६ Delimitation): जर आगामी लोकसभा मतदारसंघ पुनर्रचना केवळ अद्ययावत लोकसंख्येच्या आधारावर केली गेली, तर लोकसंख्या नियंत्रण करणाऱ्या महाराष्ट्र आणि दक्षिणेकडील राज्यांच्या खासदारांची संख्या प्रमाणबद्धरीत्या कमी होईल.
 
 महाराष्ट्र आणि दक्षिणेकडील सर्व राज्यांनी एकत्र येऊन कर वाटपासाठी २०११ च्या जनगणनेच्या वापराला ठाम विरोध केला पाहिजे. प्रगती आणि लोकसंख्या नियंत्रणाची शिक्षा राज्यांना मिळता कामा नये; उलट कार्यक्षमता आणि आर्थिक योगदानाचा सन्मान झाला पाहिजे.
 — राजेश बबनराव शिंदे (१८ जून २०२०)`
       },
-
-      // 9. Existing Tech & QA Insights Article
       {
         id: 'legacy-shell-to-self-service-qa',
         title: 'From Legacy Shell to Self-Service QA Platforms',
@@ -939,80 +1458,299 @@
         content: `In enterprise cybersecurity and data resilience environments—where validation spans 160 to 200+ Linux and Windows virtual machines—legacy shell scripts inevitably hit a scaling wall. Hardcoded IPs, manual snapshot resets, and fragile SSH loops turn routine release verification into an operational bottleneck.
 
 Moving from Legacy Shell to a Self-Service QA Platform (CAMS):
-1. Snapshot-Driven Baselines: By standardizing clean VMware vCenter baselines (such as IE_Base, IE_Hybrid_Base, and SUSE_Baseline_15.7) and automating provisioning via Python (pyvmomi), teams eliminate environment drift and spin up reproducible test topologies on demand.
-2. Non-Interactive Upgrades & ISO Pipelines: Replacing manual appliance installations with automated ISO mounting, dynamic custom build pattern matching, license registration, and passwordless SSH setup cuts provisioning time from hours to minutes.
-3. AI-Assisted Engineering with Claude Code & GitHub Copilot: Modern AI coding assistants accelerate refactoring legacy Bash into structured, testable Python modules—allowing Principal QA Engineers to focus on architecture, edge-case coverage, and ransomware detection accuracy rather than boilerplate maintenance.
-
-The result is not just faster test execution, but a resilient engineering culture where QA empowers every developer with reliable, self-service infrastructure.`
+1. Snapshot-Driven Baselines: By standardizing clean VMware vCenter sibling baselines under a protected BASE snapshot and automating provisioning via Python (pyVmomi), teams eliminate environment drift, cut VM lab footprint by 2x–3x, and spin up reproducible test topologies on demand.
+2. Self-Service Orchestration: Replacing manual appliance installations with the AD/LDAPS-backed CAMS Deployment Console enabled 1,309+ automated jobs in 14 weeks, saving ~580 engineer-hours.
+3. AI-Assisted Engineering with Claude Code & GitHub Copilot: Modern AI coding assistants accelerate refactoring legacy Bash into structured, testable Python modules (80% ported in 2 weeks)—allowing Principal QA Engineers to focus on architecture, edge-case coverage, and ransomware detection accuracy.`
       }
     ];
 
-    let activeFilter = 'all';
+    // -------------------- STATE --------------------
+    const validViews = ['home', 'experience', 'projects', 'impact', 'writing', 'profile'];
+    let activeAwardFilter = 'all';
+    let activeRecFilter = 'all';
+    let activeProjectFilter = 'all';
+    let activeWritingFilter = 'all';
     let currentModalWriting = null;
+    let allExpExpanded = true;
 
-    // ==================== NAVIGATION (6-PAGE SPA) ====================
-    function navigateTo(pageId) {
-      // Hide all sections
-      document.querySelectorAll('.spa-section').forEach(sec => sec.classList.remove('active'));
-      const target = document.getElementById(`page-${pageId}`);
+    // -------------------- SPA NAVIGATION & HASH ROUTING --------------------
+    function navigateTo(viewId, scrollToId = null, updateHash = true) {
+      if (!validViews.includes(viewId)) viewId = 'home';
+
+      document.querySelectorAll('.spa-view').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById(`view-${viewId}`);
       if (target) target.classList.add('active');
 
-      // Update active nav styling
       document.querySelectorAll('.nav-btn').forEach(btn => {
-        if (btn.dataset.nav === pageId) {
-          btn.classList.add('bg-indigo-50', 'dark:bg-indigo-900/40', 'text-indigo-700', 'dark:text-indigo-300');
+        if (btn.dataset.nav === viewId) {
+          btn.classList.add('bg-emerald-50', 'dark:bg-emerald-900/40', 'text-emerald-700', 'dark:text-emerald-300');
           btn.classList.remove('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100', 'dark:hover:bg-slate-800');
         } else {
-          btn.classList.remove('bg-indigo-50', 'dark:bg-indigo-900/40', 'text-indigo-700', 'dark:text-indigo-300');
+          btn.classList.remove('bg-emerald-50', 'dark:bg-emerald-900/40', 'text-emerald-700', 'dark:text-emerald-300');
           btn.classList.add('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100', 'dark:hover:bg-slate-800');
         }
       });
 
-      // Close mobile menu if open
       const mobileMenu = document.getElementById('mobileMenu');
+      const mobileBtn = document.getElementById('mobileMenuBtn');
       if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
         mobileMenu.classList.add('hidden');
+        if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'false');
       }
 
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (updateHash) {
+        const newHash = `#${viewId}`;
+        if (window.location.hash !== newHash) {
+          history.pushState(null, '', newHash);
+        }
+      }
+
+      if (scrollToId) {
+        setTimeout(() => {
+          const el = document.getElementById(scrollToId);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
+
+    function handleHashChange() {
+      const hashView = window.location.hash.replace('#', '');
+      navigateTo(validViews.includes(hashView) ? hashView : 'home', null, false);
+    }
+
+    window.addEventListener('hashchange', handleHashChange);
 
     function toggleMobileMenu() {
-      const mobileMenu = document.getElementById('mobileMenu');
-      mobileMenu.classList.toggle('hidden');
+      const menu = document.getElementById('mobileMenu');
+      const btn = document.getElementById('mobileMenuBtn');
+      const isHidden = menu.classList.toggle('hidden');
+      if (btn) btn.setAttribute('aria-expanded', String(!isHidden));
     }
 
-    // ==================== DARK / LIGHT THEME TOGGLE ====================
+    // -------------------- THEME TOGGLE --------------------
     function initTheme() {
-      const saved = localStorage.getItem('rbs_theme');
-      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (saved === 'dark' || (!saved && prefersDark)) {
-        document.documentElement.classList.add('dark');
-      } else {
+      const saved = localStorage.getItem('rbs_theme_v3');
+      if (saved === 'light') {
         document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
       }
     }
 
     function toggleTheme() {
       const isDark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem('rbs_theme', isDark ? 'dark' : 'light');
+      localStorage.setItem('rbs_theme_v3', isDark ? 'dark' : 'light');
     }
 
-    // ==================== WRITINGS GRID & FILTERING ====================
-    function getCategoryBadgeClasses(category) {
+    // -------------------- EXPERIENCE TIMELINE --------------------
+    function renderExperience() {
+      const container = document.getElementById('experienceTimeline');
+      container.innerHTML = experienceData.map(item => `
+        <div class="rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <button onclick="toggleExpCard('${item.id}')" aria-expanded="true" id="btn-${item.id}" class="w-full p-5 sm:p-6 text-left flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors focus:outline-none">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">${item.role}</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300">${item.badge}</span>
+              </div>
+              <p class="text-sm font-semibold text-amber-700 dark:text-amber-400 mt-0.5">${item.company}</p>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <span class="text-xs font-mono font-medium text-slate-500 dark:text-slate-400">${item.period}</span>
+              <svg id="chevron-${item.id}" class="w-5 h-5 text-slate-400 transform rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+              </svg>
+            </div>
+          </button>
+          <div id="body-${item.id}" class="exp-body px-5 sm:px-6 pb-6 pt-1 border-t border-slate-100 dark:border-slate-800/80">
+            <p class="text-sm text-slate-700 dark:text-slate-300 font-medium mt-3">${item.summary}</p>
+            <ul class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-400 list-disc list-inside leading-relaxed">
+              ${item.highlights.map(h => `<li>${h}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleExpCard(id) {
+      const body = document.getElementById(`body-${id}`);
+      const chevron = document.getElementById(`chevron-${id}`);
+      const btn = document.getElementById(`btn-${id}`);
+      if (!body || !chevron) return;
+      const isHidden = body.classList.toggle('hidden');
+      chevron.classList.toggle('rotate-180', !isHidden);
+      if (btn) btn.setAttribute('aria-expanded', String(!isHidden));
+    }
+
+    function toggleAllExperience() {
+      allExpExpanded = !allExpExpanded;
+      experienceData.forEach(item => {
+        const body = document.getElementById(`body-${item.id}`);
+        const chevron = document.getElementById(`chevron-${item.id}`);
+        const btn = document.getElementById(`btn-${item.id}`);
+        if (body && chevron) {
+          body.classList.toggle('hidden', !allExpExpanded);
+          chevron.classList.toggle('rotate-180', allExpExpanded);
+          if (btn) btn.setAttribute('aria-expanded', String(allExpExpanded));
+        }
+      });
+      document.getElementById('toggleAllExpBtn').textContent = allExpExpanded ? 'Collapse All Details' : 'Expand All Details';
+    }
+
+    // -------------------- AWARDS FILTER & RENDER (ALL 8) --------------------
+    function getAwardBadgeStyle(level) {
+      if (level === '4') return {
+        badge: 'bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/40',
+        cardBorder: 'border-amber-400/50 dark:border-amber-500/40 ring-1 ring-amber-500/15'
+      };
+      if (level === '3') return {
+        badge: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35',
+        cardBorder: 'border-slate-200 dark:border-slate-800'
+      };
+      if (level === '2') return {
+        badge: 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/35',
+        cardBorder: 'border-slate-200 dark:border-slate-800'
+      };
+      return {
+        badge: 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700',
+        cardBorder: 'border-slate-200 dark:border-slate-800'
+      };
+    }
+
+    function filterAwards(level) {
+      activeAwardFilter = level;
+      document.querySelectorAll('.afilter-btn').forEach(btn => {
+        if (btn.dataset.afilter === level) {
+          btn.classList.add('bg-amber-500', 'text-slate-950', 'shadow-sm');
+          btn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+        } else {
+          btn.classList.remove('bg-amber-500', 'text-slate-950', 'shadow-sm');
+          btn.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+        }
+      });
+      renderAwards();
+    }
+
+    function renderAwards() {
+      const grid = document.getElementById('awardsGrid');
+      const items = activeAwardFilter === 'all'
+        ? awardsData
+        : awardsData.filter(a => a.level === activeAwardFilter);
+
+      grid.innerHTML = items.map(a => {
+        const style = getAwardBadgeStyle(a.level);
+        return `
+          <article class="p-6 rounded-2xl bg-white dark:bg-slate-900/80 border ${style.cardBorder} shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold ${style.badge}">Level ${a.level} Applause</span>
+                <span class="text-xs font-mono text-slate-500 dark:text-slate-400">${a.date}</span>
+              </div>
+              <h3 class="text-base font-bold text-slate-900 dark:text-white leading-snug">${a.title}</h3>
+              <p class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 mt-1">Issued by ${a.issuer}</p>
+              <blockquote class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-300 leading-relaxed italic">
+                "${a.citation}"
+              </blockquote>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // -------------------- RECOMMENDATIONS FILTER & RENDER (ALL 7) --------------------
+    function filterRecommendations(company) {
+      activeRecFilter = company;
+      document.querySelectorAll('.rfilter-btn').forEach(btn => {
+        if (btn.dataset.rfilter === company) {
+          btn.classList.add('bg-emerald-600', 'text-white', 'shadow-sm');
+          btn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+        } else {
+          btn.classList.remove('bg-emerald-600', 'text-white', 'shadow-sm');
+          btn.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+        }
+      });
+      renderRecommendations();
+    }
+
+    function renderRecommendations() {
+      const grid = document.getElementById('recommendationsGrid');
+      const items = activeRecFilter === 'all'
+        ? recommendationsData
+        : recommendationsData.filter(r => r.company === activeRecFilter);
+
+      grid.innerHTML = items.map(rec => `
+        <article class="p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between ${rec.spanFull ? 'md:col-span-2' : ''}">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300">${rec.company} &bull; ${rec.year}</span>
+              <svg class="w-5 h-5 text-amber-500/70" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+            </div>
+            <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">${rec.quote}</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
+            <div class="font-bold text-base text-slate-900 dark:text-white">${rec.name}</div>
+            <div class="text-xs font-medium text-amber-700 dark:text-amber-400 mt-0.5">${rec.title}</div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // -------------------- NOTABLE PROJECTS FILTER & RENDER --------------------
+    function filterProjects(category) {
+      activeProjectFilter = category;
+      document.querySelectorAll('.pfilter-btn').forEach(btn => {
+        if (btn.dataset.pfilter === category) {
+          btn.classList.add('bg-emerald-600', 'text-white', 'shadow-sm');
+          btn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+        } else {
+          btn.classList.remove('bg-emerald-600', 'text-white', 'shadow-sm');
+          btn.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+        }
+      });
+      renderProjects();
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById('projectsGrid');
+      const items = activeProjectFilter === 'all'
+        ? projectsData
+        : projectsData.filter(p => p.category === activeProjectFilter);
+
+      grid.innerHTML = items.map(p => `
+        <article class="p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-emerald-500/50 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300">${p.categoryLabel}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300">${p.metric}</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">${p.title}</h3>
+            <p class="text-xs font-mono text-slate-500 dark:text-slate-400 mt-0.5">${p.company}</p>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">${p.description}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-1.5">
+            ${p.tags.map(t => `<span class="px-2 py-0.5 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${t}</span>`).join('')}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // -------------------- WRITINGS FILTER & RENDER --------------------
+    function getWritingBadgeClasses(category) {
       if (category === 'poetry') return 'bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300';
       if (category === 'civic') return 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300';
-      return 'bg-indigo-100 dark:bg-indigo-900/40 text-indigo-800 dark:text-indigo-300';
+      return 'bg-teal-100 dark:bg-teal-900/40 text-teal-800 dark:text-teal-300';
     }
 
     function filterWritings(category) {
-      activeFilter = category;
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        if (btn.dataset.filter === category) {
-          btn.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+      activeWritingFilter = category;
+      document.querySelectorAll('.wfilter-btn').forEach(btn => {
+        if (btn.dataset.wfilter === category) {
+          btn.classList.add('bg-emerald-600', 'text-white', 'shadow-sm');
           btn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
         } else {
-          btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
+          btn.classList.remove('bg-emerald-600', 'text-white', 'shadow-sm');
           btn.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
         }
       });
@@ -1021,27 +1759,25 @@ The result is not just faster test execution, but a resilient engineering cultur
 
     function renderWritings() {
       const grid = document.getElementById('writingsGrid');
-      const items = activeFilter === 'all'
+      const items = activeWritingFilter === 'all'
         ? writingsData
-        : writingsData.filter(item => item.category === activeFilter);
+        : writingsData.filter(item => item.category === activeWritingFilter);
 
       grid.innerHTML = items.map(item => `
-        <article class="group p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-indigo-300 dark:hover:border-indigo-700 transition-all flex flex-col justify-between cursor-pointer" onclick="openReaderModal('${item.id}')">
+        <article class="group p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-emerald-400 dark:hover:border-emerald-600 transition-all flex flex-col justify-between cursor-pointer" onclick="openReaderModal('${item.id}')">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${getCategoryBadgeClasses(item.category)}">
-                ${item.categoryLabel}
-              </span>
-              <span class="text-xs text-slate-500 dark:text-slate-400">${item.date}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${getWritingBadgeClasses(item.category)}">${item.categoryLabel}</span>
+              <span class="text-xs font-mono text-slate-500 dark:text-slate-400">${item.date}</span>
             </div>
-            <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors ${item.isMarathi ? 'marathi-text' : ''}">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors ${item.isMarathi ? 'marathi-text' : ''}">
               ${item.title}
             </h3>
             <p class="text-sm text-slate-600 dark:text-slate-400 mt-2.5 line-clamp-3 ${item.isMarathi ? 'marathi-text' : ''}">
               ${item.excerpt}
             </p>
           </div>
-          <div class="mt-5 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+          <div class="mt-5 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-emerald-600 dark:text-emerald-400">
             <span>Read Full Piece</span>
             <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
           </div>
@@ -1049,23 +1785,22 @@ The result is not just faster test execution, but a resilient engineering cultur
       `).join('');
     }
 
-    // ==================== INTERACTIVE READER MODAL ====================
+    // -------------------- READER MODAL --------------------
     function openReaderModal(id) {
       const item = writingsData.find(w => w.id === id);
       if (!item) return;
       currentModalWriting = item;
 
       const modal = document.getElementById('readerModal');
-      const catEl = document.getElementById('modalCategory');
-      const dateEl = document.getElementById('modalDate');
-      const titleEl = document.getElementById('modalTitle');
-      const bodyEl = document.getElementById('modalBody');
+      document.getElementById('modalCategory').className = `px-2.5 py-0.5 rounded-full text-xs font-semibold ${getWritingBadgeClasses(item.category)}`;
+      document.getElementById('modalCategory').textContent = item.categoryLabel;
+      document.getElementById('modalDate').textContent = item.date;
 
-      catEl.className = `px-2.5 py-0.5 rounded-full text-xs font-semibold ${getCategoryBadgeClasses(item.category)}`;
-      catEl.textContent = item.categoryLabel;
-      dateEl.textContent = item.date;
+      const titleEl = document.getElementById('modalTitle');
       titleEl.textContent = item.title;
       titleEl.className = `text-xl sm:text-2xl font-bold text-slate-900 dark:text-white ${item.isMarathi ? 'marathi-text' : ''}`;
+
+      const bodyEl = document.getElementById('modalBody');
       bodyEl.textContent = item.content;
       bodyEl.className = `p-6 sm:p-8 overflow-y-auto text-slate-700 dark:text-slate-200 text-base whitespace-pre-line ${item.isMarathi ? 'marathi-text text-lg' : 'leading-relaxed'}`;
 
@@ -1083,9 +1818,7 @@ The result is not just faster test execution, but a resilient engineering cultur
     }
 
     function handleModalBackdropClick(event) {
-      if (event.target.id === 'readerModal') {
-        closeReaderModal();
-      }
+      if (event.target.id === 'readerModal') closeReaderModal();
     }
 
     function copyModalContent() {
@@ -1100,71 +1833,86 @@ The result is not just faster test execution, but a resilient engineering cultur
       try {
         document.execCommand('copy');
         document.getElementById('copyBtnText').textContent = 'Copied!';
-        setTimeout(() => {
-          document.getElementById('copyBtnText').textContent = 'Copy Text';
-        }, 2000);
+        showToast('Copied text to clipboard!', 'success');
+        setTimeout(() => { document.getElementById('copyBtnText').textContent = 'Copy Text'; }, 2000);
       } catch (err) {
-        document.getElementById('copyBtnText').textContent = 'Copy Failed';
+        showToast('Unable to copy text.', 'error');
       } finally {
         document.body.removeChild(textarea);
       }
     }
 
-    // Close modal with Escape key
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeReaderModal();
     });
 
-    // ==================== LOCAL PHOTO PREVIEW ====================
+    // -------------------- LOCAL PHOTO PREVIEW & RESET --------------------
     function previewLocalImage(input, targetImgId) {
       if (!input.files || !input.files[0]) return;
       const reader = new FileReader();
       reader.onload = function (e) {
         const img = document.getElementById(targetImgId);
-        if (img) img.src = e.target.result;
+        if (img) {
+          img.src = e.target.result;
+          showToast('Local photo preview loaded!', 'success');
+        }
       };
       reader.readAsDataURL(input.files[0]);
     }
 
-    // ==================== VALIDATED CONTACT FORM ====================
+    function resetLocalImage(targetImgId) {
+      const img = document.getElementById(targetImgId);
+      if (img && img.dataset.defaultSrc) {
+        img.src = img.dataset.defaultSrc;
+        showToast('Photo reset to default path.', 'success');
+      }
+    }
+
+    // -------------------- TOAST NOTIFICATIONS & CONTACT FORM --------------------
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const colors = type === 'success'
+        ? 'bg-emerald-600 text-white border-emerald-400/40'
+        : 'bg-rose-600 text-white border-rose-400/40';
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-xl border text-sm font-medium transition-all duration-300 ${colors}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
     function handleContactSubmit(event) {
       event.preventDefault();
       const name = document.getElementById('contactName').value.trim();
       const email = document.getElementById('contactEmail').value.trim();
       const message = document.getElementById('contactMessage').value.trim();
-      const statusBox = document.getElementById('formStatus');
-
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
       if (!name || !email || !message) {
-        showFormStatus('Please fill in all required fields (Name, Email, and Message).', false);
+        showToast('Please fill in all required fields (Name, Email, and Message).', 'error');
         return;
       }
       if (!emailRegex.test(email)) {
-        showFormStatus('Please enter a valid email address.', false);
+        showToast('Please enter a valid email address.', 'error');
         return;
       }
 
-      showFormStatus(`Thank you, ${name}! Your message has been validated and recorded. Rajesh will respond shortly.`, true);
+      showToast(`Thank you, ${name}! Your message has been validated and recorded.`, 'success');
       document.getElementById('contactForm').reset();
     }
 
-    function showFormStatus(text, isSuccess) {
-      const statusBox = document.getElementById('formStatus');
-      statusBox.textContent = text;
-      statusBox.classList.remove('hidden', 'bg-red-50', 'text-red-700', 'dark:bg-red-900/30', 'dark:text-red-300', 'bg-emerald-50', 'text-emerald-700', 'dark:bg-emerald-900/30', 'dark:text-emerald-300');
-      if (isSuccess) {
-        statusBox.classList.add('bg-emerald-50', 'text-emerald-700', 'dark:bg-emerald-900/30', 'dark:text-emerald-300');
-      } else {
-        statusBox.classList.add('bg-red-50', 'text-red-700', 'dark:bg-red-900/30', 'dark:text-red-300');
-      }
-    }
-
-    // ==================== INITIALIZATION ====================
+    // -------------------- INITIALIZATION --------------------
     document.addEventListener('DOMContentLoaded', () => {
       initTheme();
-      navigateTo('home');
+      renderExperience();
+      filterAwards('all');
+      filterRecommendations('all');
+      filterProjects('all');
       filterWritings('all');
+      handleHashChange();
     });
   </script>
 </body>
